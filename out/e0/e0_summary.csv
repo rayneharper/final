@@ -1,0 +1,6 @@
+gate,name,pass,detail
+G1,known_free_on_truth_obstacles,1,"bad=0;scans=66;positions=66;known_free=8130"
+G2,known_occupied_subset_of_truth,1,"occupied_not_truth=0;conflicts=0;known_occ=375"
+G3,no_wall_penetration,1,"consistency_bad=0;conflicts=0;behind_wall_known=0;deep_shadow_known=0;behind_block_known=0;gap_behind_known=34;dda_missed_obstacle=0;dda_earlier=1;oracle_total=2400"
+G4,range_bound,1,"beyond_range_known=0;far_cells=272093;far_unknown=272093;known=46116"
+EXPLAN,planning_map_semantics,1,"passable_not_free=0"

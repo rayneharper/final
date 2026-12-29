@@ -1,0 +1,7 @@
+== post-E5-code determinism verification (deterministic fields only) ==
+excluded wall-clock fields: ['minco_ms_max', 'minco_ms_mean', 'mpc_ms_max', 'mpc_ms_mean', 'replan_ms_max', 'replan_ms_mean'] + log column replan_ms
+e3_seed1 vs e5_detcheck: metrics_fields_compared=46 mismatches=0 | log_rows=991 cells=20811 mismatch_cells=0 max_abs_diff=0 => IDENTICAL
+e3_seed1 vs e5_snaprun: metrics_fields_compared=46 mismatches=0 | log_rows=991 cells=20811 mismatch_cells=0 max_abs_diff=0 => IDENTICAL
+e5_detcheck config == e3_seed1 config (minus tag): True
+e5_snaprun config == e3_seed1 config (minus tag): True
+snapshots in out/e5/snaps/e3_seed1: ['snap_0.txt', 'snap_1.txt', 'snap_2.txt', 'snap_3.txt']

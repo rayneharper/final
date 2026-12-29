@@ -1,0 +1,419 @@
+===== E3: rolling closed-loop (MINCO local trajectory + hw2 MPC) =====
+confirmed params: dt_mpc=0.05 s, MPC horizon=20 (u_max=5 m/s^2, q_pos=10, q_vel=1, r_acc=0.1), T_replan=0.5 s, coverage_threshold=0.95, timeout=300 s, sensor sync=T_replan
+MINCO: L_horizon=3 m, endpoint_clearance=0.4 m, end v=a=0, piece_num=12, v_ref=1, T_min=0.4, max_iterations=500
+cost: energy=1, time=1, obstacle=1000, d_safe=0.4, velocity=100 (v_max=2), acceleration=10 (a_max=5), samples/piece=16
+check: dt=0.01 s, v_tol=1.05, a_tol=1.05, obstacle retries=3 (x10)
+plant: k_drag=0.5, tau_lag=0.1, dt_sub=0.001
+
+T1 SDF equivalence (fast EDT vs brute force): cells=5000, blocked=4443, max_abs_diff=3.55271e-15 m => PASS
+ACCEPT att=0 T=5.64623 ret=1 iters=51 cost=6.77546 vmax=0.996248 amax=0.543297 s0=0 s_end=3
+ACCEPT att=0 T=5.64623 ret=1 iters=51 cost=6.77546 vmax=0.996248 amax=0.543297 s0=0 s_end=3
+ACCEPT att=0 T=3.96806 ret=1 iters=137 cost=4.67536 vmax=0.625034 amax=0.438287 s0=0.0136866 s_end=1.61369
+ACCEPT att=0 T=3.96806 ret=1 iters=137 cost=4.67536 vmax=0.625034 amax=0.438287 s0=0.0136866 s_end=1.61369
+ACCEPT att=0 T=3.39382 ret=1 iters=149 cost=4.16129 vmax=0.638506 amax=0.553931 s0=0.090572 s_end=1.59057
+ACCEPT att=0 T=3.39382 ret=1 iters=149 cost=4.16129 vmax=0.638506 amax=0.553931 s0=0.090572 s_end=1.59057
+ACCEPT att=0 T=3.20886 ret=1 iters=143 cost=4.16487 vmax=0.746541 amax=0.603393 s0=0.0593733 s_end=1.65937
+ACCEPT att=0 T=3.20886 ret=1 iters=143 cost=4.16487 vmax=0.746541 amax=0.603393 s0=0.0593733 s_end=1.65937
+ACCEPT att=0 T=2.52418 ret=1 iters=182 cost=5.76993 vmax=0.721888 amax=0.65021 s0=0 s_end=0.7
+ACCEPT att=0 T=2.52418 ret=1 iters=182 cost=5.76993 vmax=0.721888 amax=0.65021 s0=0 s_end=0.7
+ACCEPT att=0 T=2.63229 ret=1 iters=172 cost=4.29748 vmax=0.611229 amax=0.636262 s0=0.0135576 s_end=0.413558
+ACCEPT att=0 T=2.63229 ret=1 iters=172 cost=4.29748 vmax=0.611229 amax=0.636262 s0=0.0135576 s_end=0.413558
+ACCEPT att=0 T=1.83122 ret=1 iters=179 cost=2.29836 vmax=0.410606 amax=0.390658 s0=0.0627249 s_end=0.362725
+ACCEPT att=0 T=1.83122 ret=1 iters=179 cost=2.29836 vmax=0.410606 amax=0.390658 s0=0.0627249 s_end=0.362725
+ACCEPT att=0 T=2.69173 ret=1 iters=142 cost=3.44132 vmax=0.252489 amax=0.254709 s0=0.0213681 s_end=0.521368
+ACCEPT att=0 T=2.69173 ret=1 iters=142 cost=3.44132 vmax=0.252489 amax=0.254709 s0=0.0213681 s_end=0.521368
+ACCEPT att=0 T=5.9996 ret=1 iters=130 cost=7.18803 vmax=0.842922 amax=0.474303 s0=0 s_end=3
+ACCEPT att=0 T=5.9996 ret=1 iters=130 cost=7.18803 vmax=0.842922 amax=0.474303 s0=0 s_end=3
+ACCEPT att=0 T=5.28559 ret=1 iters=129 cost=6.35655 vmax=0.854104 amax=0.500665 s0=0.0400836 s_end=3.04008
+ACCEPT att=0 T=5.28559 ret=1 iters=129 cost=6.35655 vmax=0.854104 amax=0.500665 s0=0.0400836 s_end=3.04008
+ACCEPT att=0 T=4.87333 ret=1 iters=135 cost=6.19647 vmax=0.926852 amax=0.644535 s0=0 s_end=3
+ACCEPT att=0 T=4.87333 ret=1 iters=135 cost=6.19647 vmax=0.926852 amax=0.644535 s0=0 s_end=3
+ACCEPT att=0 T=4.6029 ret=1 iters=146 cost=6.40983 vmax=1.03793 amax=0.74765 s0=0.00812841 s_end=3.00813
+ACCEPT att=0 T=4.6029 ret=1 iters=146 cost=6.40983 vmax=1.03793 amax=0.74765 s0=0.00812841 s_end=3.00813
+ACCEPT att=0 T=4.23572 ret=1 iters=157 cost=6.46125 vmax=1.15613 amax=0.875307 s0=0 s_end=3
+ACCEPT att=0 T=4.23572 ret=1 iters=157 cost=6.46125 vmax=1.15613 amax=0.875307 s0=0 s_end=3
+ACCEPT att=0 T=6.62932 ret=1 iters=168 cost=10.4789 vmax=1.23198 amax=0.97148 s0=0 s_end=0.5
+ACCEPT att=0 T=6.62932 ret=1 iters=168 cost=10.4789 vmax=1.23198 amax=0.97148 s0=0 s_end=0.5
+ACCEPT att=0 T=6.81949 ret=1 iters=179 cost=10.147 vmax=1.29859 amax=0.925654 s0=0.0175688 s_end=0.317569
+ACCEPT att=0 T=6.81949 ret=1 iters=179 cost=10.147 vmax=1.29859 amax=0.925654 s0=0.0175688 s_end=0.317569
+ACCEPT att=0 T=12.1484 ret=1 iters=302 cost=19.7123 vmax=1.39487 amax=0.981157 s0=0 s_end=2.7
+ACCEPT att=0 T=12.1484 ret=1 iters=302 cost=19.7123 vmax=1.39487 amax=0.981157 s0=0 s_end=2.7
+ACCEPT att=0 T=6.96669 ret=1 iters=141 cost=10.3256 vmax=1.44301 amax=0.973737 s0=0.0388584 s_end=1.73886
+ACCEPT att=0 T=6.96669 ret=1 iters=141 cost=10.3256 vmax=1.44301 amax=0.973737 s0=0.0388584 s_end=1.73886
+ACCEPT att=0 T=6.86374 ret=1 iters=209 cost=10.2408 vmax=1.5379 amax=0.971921 s0=0.0819178 s_end=3.08192
+ACCEPT att=0 T=6.86374 ret=1 iters=209 cost=10.2408 vmax=1.5379 amax=0.971921 s0=0.0819178 s_end=3.08192
+ACCEPT att=0 T=7.32361 ret=1 iters=233 cost=11.1674 vmax=1.65964 amax=1.05284 s0=0.00239184 s_end=3.00239
+ACCEPT att=0 T=7.32361 ret=1 iters=233 cost=11.1674 vmax=1.65964 amax=1.05284 s0=0.00239184 s_end=3.00239
+ACCEPT att=0 T=7.87426 ret=1 iters=218 cost=12.4851 vmax=1.78868 amax=1.1092 s0=0 s_end=3
+ACCEPT att=0 T=7.87426 ret=1 iters=218 cost=12.4851 vmax=1.78868 amax=1.1092 s0=0 s_end=3
+ACCEPT att=0 T=8.11929 ret=1 iters=176 cost=14.2995 vmax=1.86503 amax=1.22671 s0=0 s_end=3
+ACCEPT att=0 T=8.11929 ret=1 iters=176 cost=14.2995 vmax=1.86503 amax=1.22671 s0=0 s_end=3
+ACCEPT att=0 T=7.15555 ret=1 iters=168 cost=16.3151 vmax=1.82265 amax=1.53806 s0=0.00616063 s_end=3.00616
+ACCEPT att=0 T=7.15555 ret=1 iters=168 cost=16.3151 vmax=1.82265 amax=1.53806 s0=0.00616063 s_end=3.00616
+ACCEPT att=0 T=4.02086 ret=1 iters=439 cost=13.374 vmax=1.59575 amax=1.37617 s0=0 s_end=3
+ACCEPT att=0 T=4.02086 ret=1 iters=439 cost=13.374 vmax=1.59575 amax=1.37617 s0=0 s_end=3
+ACCEPT att=0 T=5.69298 ret=1 iters=352 cost=10.7441 vmax=1.36517 amax=1.11335 s0=0.0995383 s_end=3.09954
+ACCEPT att=0 T=5.69298 ret=1 iters=352 cost=10.7441 vmax=1.36517 amax=1.11335 s0=0.0995383 s_end=3.09954
+ACCEPT att=0 T=3.55351 ret=1 iters=295 cost=7.12707 vmax=1.48345 amax=1.07144 s0=0.0494551 s_end=3.04946
+ACCEPT att=0 T=3.55351 ret=1 iters=295 cost=7.12707 vmax=1.48345 amax=1.07144 s0=0.0494551 s_end=3.04946
+ACCEPT att=0 T=4.81445 ret=1 iters=192 cost=9.38827 vmax=1.54981 amax=0.990959 s0=0.0239539 s_end=2.22395
+ACCEPT att=0 T=4.81445 ret=1 iters=192 cost=9.38827 vmax=1.54981 amax=0.990959 s0=0.0239539 s_end=2.22395
+ACCEPT att=0 T=4.91572 ret=1 iters=228 cost=8.73568 vmax=1.55198 amax=0.96429 s0=0 s_end=2.4
+ACCEPT att=0 T=4.91572 ret=1 iters=228 cost=8.73568 vmax=1.55198 amax=0.96429 s0=0 s_end=2.4
+ACCEPT att=0 T=5.61447 ret=1 iters=270 cost=9.13213 vmax=1.54472 amax=0.981811 s0=0.064955 s_end=1.86496
+ACCEPT att=0 T=5.61447 ret=1 iters=270 cost=9.13213 vmax=1.54472 amax=0.981811 s0=0.064955 s_end=1.86496
+ACCEPT att=0 T=4.70052 ret=1 iters=174 cost=8.15879 vmax=1.54846 amax=0.896852 s0=0 s_end=3
+ACCEPT att=0 T=4.70052 ret=1 iters=174 cost=8.15879 vmax=1.54846 amax=0.896852 s0=0 s_end=3
+ACCEPT att=0 T=5.37109 ret=1 iters=233 cost=10.3532 vmax=1.53354 amax=1.05035 s0=0.0679101 s_end=1.36791
+ACCEPT att=0 T=5.37109 ret=1 iters=233 cost=10.3532 vmax=1.53354 amax=1.05035 s0=0.0679101 s_end=1.36791
+ACCEPT att=0 T=3.67297 ret=1 iters=172 cost=6.97171 vmax=1.46057 amax=0.731626 s0=0.0289746 s_end=3.02897
+ACCEPT att=0 T=3.67297 ret=1 iters=172 cost=6.97171 vmax=1.46057 amax=0.731626 s0=0.0289746 s_end=3.02897
+ACCEPT att=0 T=6.9083 ret=1 iters=242 cost=10.5997 vmax=1.506 amax=0.996955 s0=0.0309199 s_end=0.33092
+ACCEPT att=0 T=6.9083 ret=1 iters=242 cost=10.5997 vmax=1.506 amax=0.996955 s0=0.0309199 s_end=0.33092
+ACCEPT att=0 T=4.87499 ret=1 iters=279 cost=10.1822 vmax=1.5248 amax=1.0518 s0=0.062502 s_end=3.0625
+ACCEPT att=0 T=4.87499 ret=1 iters=279 cost=10.1822 vmax=1.5248 amax=1.0518 s0=0.062502 s_end=3.0625
+ACCEPT att=0 T=5.67021 ret=1 iters=203 cost=10.3539 vmax=1.46117 amax=1.07214 s0=0 s_end=0.7
+ACCEPT att=0 T=5.67021 ret=1 iters=203 cost=10.3539 vmax=1.46117 amax=1.07214 s0=0 s_end=0.7
+ACCEPT att=0 T=7.55059 ret=1 iters=137 cost=12.3326 vmax=1.32332 amax=0.97512 s0=0.0752265 s_end=3.07523
+ACCEPT att=0 T=7.55059 ret=1 iters=137 cost=12.3326 vmax=1.32332 amax=0.97512 s0=0.0752265 s_end=3.07523
+ACCEPT att=0 T=7.83576 ret=1 iters=166 cost=11.4758 vmax=1.11932 amax=0.842564 s0=0.0468084 s_end=3.04681
+ACCEPT att=0 T=7.83576 ret=1 iters=166 cost=11.4758 vmax=1.11932 amax=0.842564 s0=0.0468084 s_end=3.04681
+ACCEPT att=0 T=6.73745 ret=1 iters=164 cost=9.34496 vmax=0.954215 amax=0.778464 s0=0 s_end=1.3
+ACCEPT att=0 T=6.73745 ret=1 iters=164 cost=9.34496 vmax=0.954215 amax=0.778464 s0=0 s_end=1.3
+ACCEPT att=0 T=6.74551 ret=1 iters=220 cost=9.06758 vmax=0.911198 amax=0.789677 s0=0 s_end=1.6
+ACCEPT att=0 T=6.74551 ret=1 iters=220 cost=9.06758 vmax=0.911198 amax=0.789677 s0=0 s_end=1.6
+ACCEPT att=0 T=6.77737 ret=1 iters=131 cost=8.81234 vmax=0.971187 amax=0.779366 s0=0 s_end=2
+ACCEPT att=0 T=6.77737 ret=1 iters=131 cost=8.81234 vmax=0.971187 amax=0.779366 s0=0 s_end=2
+ACCEPT att=0 T=6.72973 ret=1 iters=133 cost=8.5827 vmax=1.01622 amax=0.759652 s0=0.0117045 s_end=2.5117
+ACCEPT att=0 T=6.72973 ret=1 iters=133 cost=8.5827 vmax=1.01622 amax=0.759652 s0=0.0117045 s_end=2.5117
+ACCEPT att=0 T=6.58598 ret=1 iters=115 cost=8.23792 vmax=1.0425 amax=0.73169 s0=0 s_end=2.8
+ACCEPT att=0 T=6.58598 ret=1 iters=115 cost=8.23792 vmax=1.0425 amax=0.73169 s0=0 s_end=2.8
+ACCEPT att=0 T=6.31293 ret=1 iters=118 cost=7.73599 vmax=1.04117 amax=0.693617 s0=0.0241597 s_end=3.02416
+ACCEPT att=0 T=6.31293 ret=1 iters=118 cost=7.73599 vmax=1.04117 amax=0.693617 s0=0.0241597 s_end=3.02416
+ACCEPT att=0 T=5.84297 ret=1 iters=132 cost=7.03473 vmax=1.01043 amax=0.650282 s0=0.0443266 s_end=3.04433
+ACCEPT att=0 T=5.84297 ret=1 iters=132 cost=7.03473 vmax=1.01043 amax=0.650282 s0=0.0443266 s_end=3.04433
+ACCEPT att=0 T=5.38929 ret=1 iters=137 cost=6.39565 vmax=0.989574 amax=0.601856 s0=0 s_end=3
+ACCEPT att=0 T=5.38929 ret=1 iters=137 cost=6.39565 vmax=0.989574 amax=0.601856 s0=0 s_end=3
+ACCEPT att=0 T=4.80686 ret=1 iters=148 cost=5.7652 vmax=0.971165 amax=0.610663 s0=0.0928218 s_end=3.09282
+ACCEPT att=0 T=4.80686 ret=1 iters=148 cost=5.7652 vmax=0.971165 amax=0.610663 s0=0.0928218 s_end=3.09282
+ACCEPT att=0 T=4.37371 ret=1 iters=142 cost=5.5597 vmax=1.03574 amax=0.78181 s0=0 s_end=3
+ACCEPT att=0 T=4.37371 ret=1 iters=142 cost=5.5597 vmax=1.03574 amax=0.78181 s0=0 s_end=3
+ACCEPT att=0 T=3.92175 ret=1 iters=165 cost=5.68842 vmax=1.14288 amax=0.916889 s0=0.0194527 s_end=2.91945
+ACCEPT att=0 T=3.92175 ret=1 iters=165 cost=5.68842 vmax=1.14288 amax=0.916889 s0=0.0194527 s_end=2.91945
+ACCEPT att=0 T=3.24969 ret=1 iters=180 cost=6.12345 vmax=1.22894 amax=0.971377 s0=0 s_end=2.3
+ACCEPT att=0 T=3.24969 ret=1 iters=180 cost=6.12345 vmax=1.22894 amax=0.971377 s0=0 s_end=2.3
+ACCEPT att=0 T=2.63351 ret=1 iters=218 cost=6.68624 vmax=1.25078 amax=0.852472 s0=0 s_end=1.8
+ACCEPT att=0 T=2.63351 ret=1 iters=218 cost=6.68624 vmax=1.25078 amax=0.852472 s0=0 s_end=1.8
+ACCEPT att=0 T=2.19544 ret=1 iters=242 cost=6.03522 vmax=1.15176 amax=0.91219 s0=0.0902899 s_end=1.39029
+ACCEPT att=0 T=4.3972 ret=1 iters=138 cost=5.14011 vmax=1.05045 amax=0.544211 s0=0 s_end=3
+ACCEPT att=0 T=2.19544 ret=1 iters=242 cost=6.03522 vmax=1.15176 amax=0.91219 s0=0.0902899 s_end=1.39029
+ACCEPT att=0 T=4.3972 ret=1 iters=138 cost=5.14011 vmax=1.05045 amax=0.544211 s0=0 s_end=3
+ACCEPT att=0 T=5.84677 ret=1 iters=159 cost=8.95046 vmax=1.04438 amax=0.816531 s0=0 s_end=0.3
+ACCEPT att=0 T=5.84677 ret=1 iters=159 cost=8.95046 vmax=1.04438 amax=0.816531 s0=0 s_end=0.3
+ACCEPT att=0 T=5.72537 ret=1 iters=191 cost=9.80972 vmax=1.11188 amax=0.630531 s0=0.0236039 s_end=1.8236
+ACCEPT att=0 T=5.72537 ret=1 iters=191 cost=9.80972 vmax=1.11188 amax=0.630531 s0=0.0236039 s_end=1.8236
+ACCEPT att=0 T=5.98637 ret=1 iters=316 cost=10.4879 vmax=1.23488 amax=0.75225 s0=0 s_end=1.5
+ACCEPT att=0 T=5.87204 ret=1 iters=148 cost=9.23394 vmax=1.31215 amax=0.900561 s0=0.0326722 s_end=1.83267
+ACCEPT att=0 T=5.98637 ret=1 iters=316 cost=10.4879 vmax=1.23488 amax=0.75225 s0=0 s_end=1.5
+ACCEPT att=0 T=5.87204 ret=1 iters=148 cost=9.23394 vmax=1.31215 amax=0.900561 s0=0.0326722 s_end=1.83267
+ACCEPT att=0 T=5.57305 ret=1 iters=178 cost=8.81317 vmax=1.34097 amax=0.910251 s0=0.021425 s_end=1.52142
+ACCEPT att=0 T=5.57305 ret=1 iters=178 cost=8.81317 vmax=1.34097 amax=0.910251 s0=0.021425 s_end=1.52142
+ACCEPT att=0 T=6.441 ret=1 iters=175 cost=9.7461 vmax=1.33859 amax=0.946512 s0=0.0470015 s_end=1.547
+OPTFAIL att=0 ret=-1009 iters=90 cost=11.1067 p=(17.8133,2.2508) v=(-0.150142,-1.20807) a=(-0.136507,-0.601449) s0=0.0867168 s_end=0.986717 pe=(16.9133,2.3) w_obs=1000
+ACCEPT att=0 T=6.441 ret=1 iters=175 cost=9.7461 vmax=1.33859 amax=0.946512 s0=0.0470015 s_end=1.547
+ACCEPT att=0 T=5.13107 ret=1 iters=189 cost=8.23774 vmax=1.30896 amax=0.906276 s0=0.0491964 s_end=1.3492
+OPTFAIL att=0 ret=-1009 iters=90 cost=11.1067 p=(17.8133,2.2508) v=(-0.150142,-1.20807) a=(-0.136507,-0.601449) s0=0.0867168 s_end=0.986717 pe=(16.9133,2.3) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=50 cost=11.6829 p=(17.7305,1.6598) v=(-0.183163,-1.16377) a=(-0.165615,-0.510051) s0=0.00683395 s_end=0.697056 pe=(17.2071,1.20711) w_obs=1000
+ACCEPT att=0 T=5.13107 ret=1 iters=189 cost=8.23774 vmax=1.30896 amax=0.906276 s0=0.0491964 s_end=1.3492
+OPTFAIL att=0 ret=-1009 iters=38 cost=76.3263 p=(17.7305,1.6598) v=(-0.183163,-1.16377) a=(-0.165615,-0.510051) s0=0.0500216 s_end=0.450022 pe=(17.9,1.33282) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=70 cost=76.7489 p=(17.7305,1.6598) v=(-0.183163,-1.16377) a=(-0.165615,-0.510051) s0=0 s_end=3 pe=(15.0314,2.5) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=50 cost=11.6829 p=(17.7305,1.6598) v=(-0.183163,-1.16377) a=(-0.165615,-0.510051) s0=0.00683395 s_end=0.697056 pe=(17.2071,1.20711) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=38 cost=76.3263 p=(17.7305,1.6598) v=(-0.183163,-1.16377) a=(-0.165615,-0.510051) s0=0.0500216 s_end=0.450022 pe=(17.9,1.33282) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=59 cost=75.375 p=(17.7305,1.6598) v=(-0.183163,-1.16377) a=(-0.165615,-0.510051) s0=0 s_end=1.5 pe=(16.6393,2.76066) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=32 cost=78.2558 p=(17.7305,1.6598) v=(-0.183163,-1.16377) a=(-0.165615,-0.510051) s0=0 s_end=1.4 pe=(17.7,3.1) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=70 cost=76.7489 p=(17.7305,1.6598) v=(-0.183163,-1.16377) a=(-0.165615,-0.510051) s0=0 s_end=3 pe=(15.0314,2.5) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=46 cost=77.056 p=(17.7305,1.6598) v=(-0.183163,-1.16377) a=(-0.165615,-0.510051) s0=0 s_end=3 pe=(14.9929,2.40711) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=59 cost=75.375 p=(17.7305,1.6598) v=(-0.183163,-1.16377) a=(-0.165615,-0.510051) s0=0 s_end=1.5 pe=(16.6393,2.76066) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=46 cost=77.056 p=(17.7305,1.6598) v=(-0.183163,-1.16377) a=(-0.165615,-0.510051) s0=0 s_end=3 pe=(14.9929,2.40711) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=32 cost=78.2558 p=(17.7305,1.6598) v=(-0.183163,-1.16377) a=(-0.165615,-0.510051) s0=0 s_end=1.4 pe=(17.7,3.1) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=46 cost=77.056 p=(17.7305,1.6598) v=(-0.183163,-1.16377) a=(-0.165615,-0.510051) s0=0 s_end=3 pe=(14.9929,2.40711) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=46 cost=77.056 p=(17.7305,1.6598) v=(-0.183163,-1.16377) a=(-0.165615,-0.510051) s0=0 s_end=3 pe=(14.9929,2.40711) w_obs=1000
+ACCEPT att=0 T=3.07599 ret=1 iters=105 cost=3.69071 vmax=0.295506 amax=0.298092 s0=0.00146309 s_end=0.501463
+ACCEPT att=0 T=2.59117 ret=1 iters=132 cost=3.03061 vmax=0.302558 amax=0.31096 s0=0.0177194 s_end=0.517719
+ACCEPT att=0 T=3.07599 ret=1 iters=105 cost=3.69071 vmax=0.295506 amax=0.298092 s0=0.00146309 s_end=0.501463
+ACCEPT att=0 T=2.02269 ret=1 iters=157 cost=2.5815 vmax=0.304692 amax=0.336345 s0=0.0924053 s_end=0.492405
+ACCEPT att=0 T=2.59117 ret=1 iters=132 cost=3.03061 vmax=0.302558 amax=0.31096 s0=0.0177194 s_end=0.517719
+ACCEPT att=0 T=1.62329 ret=1 iters=161 cost=2.15942 vmax=0.297156 amax=0.315675 s0=0.0162953 s_end=0.316295
+ACCEPT att=0 T=2.02269 ret=1 iters=157 cost=2.5815 vmax=0.304692 amax=0.336345 s0=0.0924053 s_end=0.492405
+ACCEPT att=0 T=6.82702 ret=1 iters=104 cost=8.25046 vmax=0.687396 amax=0.460775 s0=0 s_end=3
+ACCEPT att=0 T=6.41214 ret=1 iters=117 cost=7.65645 vmax=0.698445 amax=0.480944 s0=0.0994991 s_end=3.0995
+ACCEPT att=0 T=1.62329 ret=1 iters=161 cost=2.15942 vmax=0.297156 amax=0.315675 s0=0.0162953 s_end=0.316295
+ACCEPT att=0 T=6.82702 ret=1 iters=104 cost=8.25046 vmax=0.687396 amax=0.460775 s0=0 s_end=3
+ACCEPT att=0 T=6.41214 ret=1 iters=117 cost=7.65645 vmax=0.698445 amax=0.480944 s0=0.0994991 s_end=3.0995
+OPTFAIL att=0 ret=-1008 iters=500 cost=8.19245 p=(17.1448,1.71614) v=(-0.236257,0.341183) a=(-0.266516,0.519583) s0=0 s_end=0.7 pe=(16.605,2.19497) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=39 cost=82.7422 p=(17.1448,1.71614) v=(-0.236257,0.341183) a=(-0.266516,0.519583) s0=0 s_end=1.7 pe=(16.605,0.205025) w_obs=1000
+ACCEPT att=0 T=5.45499 ret=1 iters=143 cost=7.66811 vmax=0.668496 amax=0.654578 s0=0.0202379 s_end=0.979899
+OPTFAIL att=0 ret=-1008 iters=500 cost=8.19245 p=(17.1448,1.71614) v=(-0.236257,0.341183) a=(-0.266516,0.519583) s0=0 s_end=0.7 pe=(16.605,2.19497) w_obs=1000
+ACCEPT att=0 T=4.99541 ret=1 iters=121 cost=6.45734 vmax=0.612931 amax=0.624685 s0=0 s_end=0.9
+OPTFAIL att=0 ret=-1009 iters=39 cost=82.7422 p=(17.1448,1.71614) v=(-0.236257,0.341183) a=(-0.266516,0.519583) s0=0 s_end=1.7 pe=(16.605,0.205025) w_obs=1000
+ACCEPT att=0 T=5.45499 ret=1 iters=143 cost=7.66811 vmax=0.668496 amax=0.654578 s0=0.0202379 s_end=0.979899
+ACCEPT att=0 T=4.73757 ret=1 iters=147 cost=5.81226 vmax=0.623135 amax=0.584203 s0=0.0184028 s_end=1.2184
+ACCEPT att=0 T=4.99541 ret=1 iters=121 cost=6.45734 vmax=0.612931 amax=0.624685 s0=0 s_end=0.9
+ACCEPT att=0 T=4.20669 ret=1 iters=104 cost=4.97956 vmax=0.572418 amax=0.51125 s0=0.0295143 s_end=1.22951
+ACCEPT att=0 T=3.7027 ret=1 iters=139 cost=4.35003 vmax=0.55642 amax=0.472035 s0=0 s_end=1.2
+ACCEPT att=0 T=4.73757 ret=1 iters=147 cost=5.81226 vmax=0.623135 amax=0.584203 s0=0.0184028 s_end=1.2184
+ACCEPT att=0 T=4.20669 ret=1 iters=104 cost=4.97956 vmax=0.572418 amax=0.51125 s0=0.0295143 s_end=1.22951
+ACCEPT att=0 T=3.26172 ret=1 iters=163 cost=3.99118 vmax=0.588935 amax=0.541025 s0=0.0725869 s_end=1.27259
+ACCEPT att=0 T=3.7027 ret=1 iters=139 cost=4.35003 vmax=0.55642 amax=0.472035 s0=0 s_end=1.2
+ACCEPT att=0 T=2.57321 ret=1 iters=144 cost=3.70321 vmax=0.603407 amax=0.566563 s0=0 s_end=0.9
+ACCEPT att=0 T=3.26172 ret=1 iters=163 cost=3.99118 vmax=0.588935 amax=0.541025 s0=0.0725869 s_end=1.27259
+ACCEPT att=0 T=2.19987 ret=1 iters=160 cost=3.38555 vmax=0.613148 amax=0.487637 s0=0 s_end=0.7
+ACCEPT att=0 T=2.57321 ret=1 iters=144 cost=3.70321 vmax=0.603407 amax=0.566563 s0=0 s_end=0.9
+ACCEPT att=0 T=1.69799 ret=1 iters=209 cost=3.01004 vmax=0.555635 amax=0.531974 s0=0 s_end=0.414214
+ACCEPT att=0 T=2.19987 ret=1 iters=160 cost=3.38555 vmax=0.613148 amax=0.487637 s0=0 s_end=0.7
+ACCEPT att=0 T=2.12991 ret=1 iters=170 cost=2.41075 vmax=0.414245 amax=0.305239 s0=0 s_end=0.4
+ACCEPT att=0 T=1.69799 ret=1 iters=209 cost=3.01004 vmax=0.555635 amax=0.531974 s0=0 s_end=0.414214
+ACCEPT att=0 T=1.88442 ret=1 iters=171 cost=2.34721 vmax=0.341695 amax=0.310463 s0=0.0737665 s_end=0.473766
+ACCEPT att=0 T=2.12991 ret=1 iters=170 cost=2.41075 vmax=0.414245 amax=0.305239 s0=0 s_end=0.4
+ACCEPT att=0 T=5.45719 ret=1 iters=212 cost=6.60985 vmax=0.548532 amax=0.376349 s0=0 s_end=1.8
+ACCEPT att=0 T=1.88442 ret=1 iters=171 cost=2.34721 vmax=0.341695 amax=0.310463 s0=0.0737665 s_end=0.473766
+ACCEPT att=0 T=5.45719 ret=1 iters=212 cost=6.60985 vmax=0.548532 amax=0.376349 s0=0 s_end=1.8
+ACCEPT att=0 T=4.86167 ret=1 iters=335 cost=6.05152 vmax=0.566403 amax=0.422632 s0=0 s_end=1.6
+OPTFAIL att=0 ret=-1009 iters=33 cost=86.6829 p=(17.9053,0.975717) v=(0.0695433,-0.457113) a=(0.15213,-0.462027) s0=0 s_end=1.6 pe=(19.1686,0.5) w_obs=1000
+ACCEPT att=0 T=5.26617 ret=1 iters=154 cost=7.30048 vmax=0.623611 amax=0.644774 s0=0.049759 s_end=0.949759
+ACCEPT att=0 T=4.86167 ret=1 iters=335 cost=6.05152 vmax=0.566403 amax=0.422632 s0=0 s_end=1.6
+ACCEPT att=0 T=4.78472 ret=1 iters=147 cost=6.16529 vmax=0.568415 amax=0.611548 s0=0 s_end=0.9
+OPTFAIL att=0 ret=-1009 iters=33 cost=86.6829 p=(17.9053,0.975717) v=(0.0695433,-0.457113) a=(0.15213,-0.462027) s0=0 s_end=1.6 pe=(19.1686,0.5) w_obs=1000
+ACCEPT att=0 T=4.27198 ret=1 iters=144 cost=5.2505 vmax=0.51197 amax=0.547014 s0=0 s_end=0.9
+ACCEPT att=0 T=5.26617 ret=1 iters=154 cost=7.30048 vmax=0.623611 amax=0.644774 s0=0.049759 s_end=0.949759
+ACCEPT att=0 T=3.67395 ret=1 iters=142 cost=4.37084 vmax=0.460786 amax=0.466298 s0=0.0307964 s_end=0.930796
+ACCEPT att=0 T=4.78472 ret=1 iters=147 cost=6.16529 vmax=0.568415 amax=0.611548 s0=0 s_end=0.9
+ACCEPT att=0 T=3.20154 ret=1 iters=139 cost=3.84799 vmax=0.460797 amax=0.44445 s0=0.0412245 s_end=0.941225
+ACCEPT att=0 T=4.27198 ret=1 iters=144 cost=5.2505 vmax=0.51197 amax=0.547014 s0=0 s_end=0.9
+ACCEPT att=0 T=2.59231 ret=1 iters=148 cost=3.39937 vmax=0.463782 amax=0.483291 s0=0.00741137 s_end=0.807411
+ACCEPT att=0 T=3.67395 ret=1 iters=142 cost=4.37084 vmax=0.460786 amax=0.466298 s0=0.0307964 s_end=0.930796
+ACCEPT att=0 T=3.20154 ret=1 iters=139 cost=3.84799 vmax=0.460797 amax=0.44445 s0=0.0412245 s_end=0.941225
+ACCEPT att=0 T=2.55242 ret=1 iters=147 cost=3.37759 vmax=0.502491 amax=0.380786 s0=0.0497279 s_end=0.849728
+ACCEPT att=0 T=2.59231 ret=1 iters=148 cost=3.39937 vmax=0.463782 amax=0.483291 s0=0.00741137 s_end=0.807411
+ACCEPT att=0 T=2.08654 ret=1 iters=160 cost=3.03222 vmax=0.502774 amax=0.419347 s0=0 s_end=0.6
+ACCEPT att=0 T=5.82348 ret=1 iters=109 cost=6.8856 vmax=0.700076 amax=0.457459 s0=0 s_end=3
+ACCEPT att=0 T=2.55242 ret=1 iters=147 cost=3.37759 vmax=0.502491 amax=0.380786 s0=0.0497279 s_end=0.849728
+ACCEPT att=0 T=5.39579 ret=1 iters=127 cost=6.72592 vmax=0.754372 amax=0.541555 s0=0 s_end=3
+ACCEPT att=0 T=2.08654 ret=1 iters=160 cost=3.03222 vmax=0.502774 amax=0.419347 s0=0 s_end=0.6
+ACCEPT att=0 T=5.14378 ret=1 iters=123 cost=6.85609 vmax=0.854829 amax=0.626021 s0=0 s_end=3
+ACCEPT att=0 T=5.82348 ret=1 iters=109 cost=6.8856 vmax=0.700076 amax=0.457459 s0=0 s_end=3
+ACCEPT att=0 T=4.45423 ret=1 iters=140 cost=6.54878 vmax=0.949674 amax=0.671504 s0=0 s_end=2.8
+ACCEPT att=0 T=5.39579 ret=1 iters=127 cost=6.72592 vmax=0.754372 amax=0.541555 s0=0 s_end=3
+ACCEPT att=0 T=4.18413 ret=1 iters=145 cost=7.04201 vmax=1.04164 amax=0.767651 s0=0 s_end=2.9
+ACCEPT att=0 T=5.14378 ret=1 iters=123 cost=6.85609 vmax=0.854829 amax=0.626021 s0=0 s_end=3
+ACCEPT att=0 T=4.45423 ret=1 iters=140 cost=6.54878 vmax=0.949674 amax=0.671504 s0=0 s_end=2.8
+ACCEPT att=0 T=3.12456 ret=1 iters=178 cost=5.99781 vmax=1.09019 amax=0.902173 s0=0.0943379 s_end=2.09434
+ACCEPT att=0 T=4.18413 ret=1 iters=145 cost=7.04201 vmax=1.04164 amax=0.767651 s0=0 s_end=2.9
+ACCEPT att=0 T=3.37424 ret=1 iters=159 cost=5.88735 vmax=1.14318 amax=0.73847 s0=0.00489994 s_end=2.3049
+ACCEPT att=0 T=3.72734 ret=1 iters=162 cost=5.5223 vmax=1.28522 amax=0.696097 s0=0 s_end=3
+ACCEPT att=0 T=3.12456 ret=1 iters=178 cost=5.99781 vmax=1.09019 amax=0.902173 s0=0.0943379 s_end=2.09434
+ACCEPT att=0 T=3.37424 ret=1 iters=159 cost=5.88735 vmax=1.14318 amax=0.73847 s0=0.00489994 s_end=2.3049
+ACCEPT att=0 T=3.42225 ret=1 iters=170 cost=6.15891 vmax=1.41926 amax=0.926832 s0=0.0533438 s_end=3.05334
+ACCEPT att=0 T=3.72734 ret=1 iters=162 cost=5.5223 vmax=1.28522 amax=0.696097 s0=0 s_end=3
+ACCEPT att=0 T=3.39049 ret=1 iters=183 cost=6.71064 vmax=1.52524 amax=0.948281 s0=0 s_end=3
+ACCEPT att=0 T=3.42225 ret=1 iters=170 cost=6.15891 vmax=1.41926 amax=0.926832 s0=0.0533438 s_end=3.05334
+ACCEPT att=0 T=3.36529 ret=1 iters=230 cost=6.97981 vmax=1.60418 amax=0.944852 s0=0.0589413 s_end=3.05894
+ACCEPT att=0 T=3.39049 ret=1 iters=183 cost=6.71064 vmax=1.52524 amax=0.948281 s0=0 s_end=3
+ACCEPT att=0 T=3.13241 ret=1 iters=220 cost=7.44511 vmax=1.64256 amax=0.94511 s0=0.092498 s_end=2.7925
+ACCEPT att=0 T=3.36529 ret=1 iters=230 cost=6.97981 vmax=1.60418 amax=0.944852 s0=0.0589413 s_end=3.05894
+ACCEPT att=0 T=3.40782 ret=1 iters=203 cost=6.67603 vmax=1.67102 amax=0.861956 s0=0 s_end=3
+ACCEPT att=0 T=3.13241 ret=1 iters=220 cost=7.44511 vmax=1.64256 amax=0.94511 s0=0.092498 s_end=2.7925
+ACCEPT att=0 T=5.01379 ret=1 iters=206 cost=9.54655 vmax=1.7331 amax=1.02652 s0=0.0625044 s_end=3.0625
+ACCEPT att=0 T=3.40782 ret=1 iters=203 cost=6.67603 vmax=1.67102 amax=0.861956 s0=0 s_end=3
+ACCEPT att=0 T=5.98394 ret=1 iters=191 cost=10.1528 vmax=1.80355 amax=1.03235 s0=0.0534951 s_end=3.0535
+ACCEPT att=0 T=5.01379 ret=1 iters=206 cost=9.54655 vmax=1.7331 amax=1.02652 s0=0.0625044 s_end=3.0625
+ACCEPT att=0 T=5.21826 ret=1 iters=197 cost=11.3245 vmax=1.84953 amax=1.14722 s0=0 s_end=3
+ACCEPT att=0 T=5.98394 ret=1 iters=191 cost=10.1528 vmax=1.80355 amax=1.03235 s0=0.0534951 s_end=3.0535
+ACCEPT att=0 T=3.27458 ret=1 iters=301 cost=11.2062 vmax=1.79056 amax=1.12138 s0=0 s_end=3
+ACCEPT att=0 T=5.21826 ret=1 iters=197 cost=11.3245 vmax=1.84953 amax=1.14722 s0=0 s_end=3
+ACCEPT att=0 T=5.25332 ret=1 iters=236 cost=10.2174 vmax=1.66331 amax=1.11391 s0=0 s_end=2.9
+ACCEPT att=0 T=3.27458 ret=1 iters=301 cost=11.2062 vmax=1.79056 amax=1.12138 s0=0 s_end=3
+ACCEPT att=0 T=3.14561 ret=1 iters=231 cost=8.43506 vmax=1.57883 amax=0.98719 s0=0.0521268 s_end=2.35213
+ACCEPT att=0 T=5.25332 ret=1 iters=236 cost=10.2174 vmax=1.66331 amax=1.11391 s0=0 s_end=2.9
+ACCEPT att=0 T=4.96747 ret=1 iters=180 cost=8.63095 vmax=1.48256 amax=0.984905 s0=0 s_end=1.6
+ACCEPT att=0 T=5.78893 ret=1 iters=195 cost=8.89592 vmax=1.41047 amax=0.953589 s0=0 s_end=1
+ACCEPT att=0 T=3.14561 ret=1 iters=231 cost=8.43506 vmax=1.57883 amax=0.98719 s0=0.0521268 s_end=2.35213
+ACCEPT att=0 T=3.51126 ret=1 iters=170 cost=5.13528 vmax=1.42296 amax=0.717648 s0=0 s_end=3
+ACCEPT att=0 T=4.96747 ret=1 iters=180 cost=8.63095 vmax=1.48256 amax=0.984905 s0=0 s_end=1.6
+ACCEPT att=0 T=5.37059 ret=1 iters=199 cost=9.35058 vmax=1.49031 amax=0.969089 s0=0 s_end=1.6
+ACCEPT att=0 T=5.78893 ret=1 iters=195 cost=8.89592 vmax=1.41047 amax=0.953589 s0=0 s_end=1
+ACCEPT att=0 T=3.51126 ret=1 iters=170 cost=5.13528 vmax=1.42296 amax=0.717648 s0=0 s_end=3
+ACCEPT att=0 T=5.3589 ret=1 iters=215 cost=8.80807 vmax=1.51525 amax=0.930409 s0=0 s_end=2.5799
+ACCEPT att=0 T=5.37059 ret=1 iters=199 cost=9.35058 vmax=1.49031 amax=0.969089 s0=0 s_end=1.6
+ACCEPT att=0 T=3.41624 ret=1 iters=335 cost=6.53869 vmax=1.55776 amax=0.81907 s0=0.0544714 s_end=3.05447
+ACCEPT att=0 T=5.3589 ret=1 iters=215 cost=8.80807 vmax=1.51525 amax=0.930409 s0=0 s_end=2.5799
+ACCEPT att=0 T=3.42195 ret=1 iters=191 cost=7.1019 vmax=1.61416 amax=0.887936 s0=0 s_end=3
+OPTFAIL att=0 ret=-1009 iters=84 cost=76.8153 p=(3.81165,7.47228) v=(-1.48559,0.0106998) a=(-0.88584,0.18998) s0=0.0883536 s_end=1.28835 pe=(2.63752,7.56248) w_obs=1000
+ACCEPT att=0 T=8.30661 ret=1 iters=176 cost=11.9824 vmax=1.71886 amax=1.10092 s0=0 s_end=1.8
+OPTFAIL att=0 ret=-1009 iters=46 cost=17.4794 p=(3.05104,7.49354) v=(-1.58492,0.0618384) a=(-1.09526,0.0676593) s0=0 s_end=3 pe=(5.22132,5.37868) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=29 cost=34.708 p=(3.05104,7.49354) v=(-1.58492,0.0618384) a=(-1.09526,0.0676593) s0=0 s_end=3 pe=(6.1,7.5) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=29 cost=34.708 p=(3.05104,7.49354) v=(-1.58492,0.0618384) a=(-1.09526,0.0676593) s0=0 s_end=3 pe=(6.1,7.5) w_obs=1000
+ACCEPT att=0 T=7.6018 ret=1 iters=142 cost=11.3693 vmax=0.777519 amax=1.2276 s0=0.0234102 s_end=1.92341
+ACCEPT att=0 T=4.41227 ret=1 iters=159 cost=6.26717 vmax=0.445527 amax=0.570094 s0=0.0698131 s_end=0.469813
+ACCEPT att=0 T=4.00472 ret=1 iters=144 cost=5.10711 vmax=0.397273 amax=0.536317 s0=0 s_end=0.4
+ACCEPT att=0 T=3.09842 ret=1 iters=118 cost=3.74484 vmax=0.276461 amax=0.438876 s0=0 s_end=0.3
+ACCEPT att=0 T=2.28035 ret=1 iters=134 cost=2.70601 vmax=0.21258 amax=0.347043 s0=0.0557101 s_end=0.35571
+ACCEPT att=0 T=1.91684 ret=1 iters=150 cost=2.35541 vmax=0.225199 amax=0.288028 s0=0.095459 s_end=0.395459
+ACCEPT att=0 T=6.067 ret=1 iters=262 cost=7.35312 vmax=0.628968 amax=0.408511 s0=0 s_end=2.2
+ACCEPT att=0 T=5.513 ret=1 iters=128 cost=6.72721 vmax=0.653706 amax=0.477027 s0=0.0123214 s_end=2.21232
+ACCEPT att=0 T=4.9504 ret=1 iters=146 cost=6.43848 vmax=0.699749 amax=0.594419 s0=0.0166711 s_end=2.01667
+ACCEPT att=0 T=4.43758 ret=1 iters=261 cost=6.34103 vmax=0.746798 amax=0.579839 s0=0 s_end=1.6
+ACCEPT att=0 T=4.49725 ret=1 iters=145 cost=6.45933 vmax=0.758985 amax=0.635806 s0=0.0496345 s_end=1.74963
+ACCEPT att=0 T=5.66492 ret=1 iters=93 cost=6.80611 vmax=1.00612 amax=0.546808 s0=0 s_end=3
+ACCEPT att=0 T=5.14453 ret=1 iters=124 cost=5.98554 vmax=1.00744 amax=0.552628 s0=0 s_end=3
+ACCEPT att=0 T=4.66637 ret=1 iters=125 cost=5.56354 vmax=1.06148 amax=0.678318 s0=0 s_end=3
+ACCEPT att=0 T=4.16316 ret=1 iters=127 cost=5.47664 vmax=1.16512 amax=0.890449 s0=0.0404645 s_end=3.04046
+ACCEPT att=0 T=3.78806 ret=1 iters=163 cost=5.87331 vmax=1.32916 amax=1.02446 s0=0 s_end=3
+ACCEPT att=0 T=3.49714 ret=1 iters=153 cost=6.47849 vmax=1.49746 amax=1.07949 s0=0.0887968 s_end=3.0888
+ACCEPT att=0 T=2.87779 ret=1 iters=243 cost=7.90388 vmax=1.56735 amax=1.0669 s0=0.0147904 s_end=2.41479
+ACCEPT att=0 T=2.39382 ret=1 iters=213 cost=8.16687 vmax=1.51106 amax=1.10528 s0=0.0116001 s_end=1.8116
+ACCEPT att=0 T=3.75343 ret=1 iters=179 cost=7.68396 vmax=1.30513 amax=1.05918 s0=0 s_end=1
+ACCEPT att=0 T=5.48873 ret=1 iters=138 cost=8.2943 vmax=1.02075 amax=0.727959 s0=0.000860222 s_end=3.00086
+ACCEPT att=0 T=5.07335 ret=1 iters=444 cost=6.87509 vmax=0.928598 amax=0.601246 s0=0.0201796 s_end=3.02018
+ACCEPT att=0 T=4.72298 ret=1 iters=313 cost=7.02827 vmax=1.07462 amax=0.712566 s0=0 s_end=3
+OPTFAIL att=0 ret=-1008 iters=500 cost=6.91087 p=(5.72391,4.63739) v=(0.948554,-0.212132) a=(0.751356,-0.276041) s0=0.0611818 s_end=3.06118 pe=(7.86458,2.53542) w_obs=1000
+ACCEPT att=0 T=5.55797 ret=1 iters=435 cost=8.48001 vmax=1.18116 amax=0.800459 s0=0.0239117 s_end=3.02391
+ACCEPT att=0 T=5.46055 ret=1 iters=153 cost=8.29287 vmax=1.27543 amax=0.806618 s0=0 s_end=3
+ACCEPT att=0 T=5.21246 ret=1 iters=171 cost=8.27947 vmax=1.36248 amax=0.867325 s0=0.0414845 s_end=3.04148
+ACCEPT att=0 T=4.35175 ret=1 iters=189 cost=8.23613 vmax=1.41623 amax=0.911585 s0=0.0640805 s_end=3.06408
+ACCEPT att=0 T=3.77536 ret=1 iters=172 cost=8.78611 vmax=1.43958 amax=0.930094 s0=0 s_end=3
+ACCEPT att=0 T=3.58808 ret=1 iters=225 cost=7.94906 vmax=1.539 amax=1.12722 s0=0.0841869 s_end=3.08419
+ACCEPT att=0 T=3.40299 ret=1 iters=196 cost=7.36187 vmax=1.63924 amax=1.01618 s0=0.0572906 s_end=3.05729
+ACCEPT att=0 T=2.86768 ret=1 iters=244 cost=8.27729 vmax=1.66277 amax=1.0422 s0=0.0788897 s_end=2.57889
+ACCEPT att=0 T=5.29988 ret=1 iters=213 cost=8.98262 vmax=1.6043 amax=1.01215 s0=0 s_end=1.7
+ACCEPT att=0 T=6.24712 ret=1 iters=190 cost=9.62218 vmax=1.57691 amax=1.00179 s0=0 s_end=0.9
+OPTFAIL att=0 ret=-1009 iters=104 cost=74.9185 p=(11.1107,7.51715) v=(1.01783,1.02167) a=(0.544081,0.572881) s0=0.0107413 s_end=3.01074 pe=(13.6975,8.49754) w_obs=1000
+OPTFAIL att=0 ret=-1009 iters=105 cost=74.3326 p=(11.1107,7.51715) v=(1.01783,1.02167) a=(0.544081,0.572881) s0=0.0107413 s_end=3.01074 pe=(13.7794,8.3) w_obs=1000
+ACCEPT att=0 T=5.58487 ret=1 iters=139 cost=6.71155 vmax=0.979244 amax=0.542195 s0=0 s_end=3
+ACCEPT att=0 T=5.07241 ret=1 iters=123 cost=5.90824 vmax=0.983795 amax=0.546903 s0=0.00916997 s_end=3.00917
+ACCEPT att=0 T=4.63407 ret=1 iters=141 cost=5.51488 vmax=1.04587 amax=0.671356 s0=0 s_end=3
+ACCEPT att=0 T=4.14789 ret=1 iters=144 cost=5.4428 vmax=1.15203 amax=0.880802 s0=0 s_end=3
+ACCEPT att=0 T=3.78239 ret=1 iters=159 cost=5.81666 vmax=1.31792 amax=1.01342 s0=0 s_end=3
+ACCEPT att=0 T=3.48449 ret=1 iters=180 cost=6.43375 vmax=1.4831 amax=1.0719 s0=0.0934025 s_end=3.0934
+ACCEPT att=0 T=3.11458 ret=1 iters=221 cost=7.22298 vmax=1.58828 amax=1.05552 s0=0.0771746 s_end=2.77717
+ACCEPT att=0 T=4.59989 ret=1 iters=238 cost=9.35002 vmax=1.61457 amax=1.04394 s0=0 s_end=2
+ACCEPT att=0 T=5.88884 ret=1 iters=190 cost=9.36329 vmax=1.58984 amax=1.00234 s0=0 s_end=1.2
+OPTFAIL att=0 ret=-1009 iters=106 cost=11.8745 p=(11.5017,3.66273) v=(0.0261221,-1.45117) a=(-0.0357691,-0.777747) s0=0.0372741 s_end=0.537274 pe=(11.5,3.16273) w_obs=1000
+ACCEPT att=0 T=4.43945 ret=1 iters=141 cost=5.84841 vmax=0.832553 amax=0.896996 s0=0.0397471 s_end=2.33975
+ACCEPT att=0 T=3.94623 ret=1 iters=147 cost=5.19044 vmax=0.86841 amax=0.771944 s0=0 s_end=2.2
+ACCEPT att=0 T=3.38274 ret=1 iters=149 cost=5.03783 vmax=0.934784 amax=0.800523 s0=0.0245111 s_end=2.02451
+ACCEPT att=0 T=2.7708 ret=1 iters=170 cost=5.19952 vmax=0.981593 amax=0.752584 s0=0.0193991 s_end=1.5194
+ACCEPT att=0 T=2.1454 ret=1 iters=204 cost=5.31825 vmax=0.946286 amax=0.768853 s0=0 s_end=0.9
+ACCEPT att=0 T=4.85546 ret=1 iters=141 cost=5.85841 vmax=0.853345 amax=0.434102 s0=0.0236596 s_end=2.92366
+ACCEPT att=0 T=4.19545 ret=1 iters=143 cost=5.74527 vmax=0.975357 amax=0.620162 s0=0 s_end=2.6
+ACCEPT att=0 T=3.63498 ret=1 iters=162 cost=6.04968 vmax=1.04864 amax=0.7244 s0=0 s_end=2.1
+ACCEPT att=0 T=3.12896 ret=1 iters=168 cost=6.05601 vmax=1.06142 amax=0.703592 s0=0.0221423 s_end=1.72214
+ACCEPT att=0 T=2.6454 ret=1 iters=182 cost=5.4537 vmax=0.99146 amax=0.740122 s0=0 s_end=1.3
+ACCEPT att=0 T=3.51568 ret=1 iters=158 cost=5.80708 vmax=0.845136 amax=0.752972 s0=0 s_end=0.5
+ACCEPT att=0 T=2.74912 ret=1 iters=157 cost=4.32432 vmax=0.648172 amax=0.68512 s0=0.0694533 s_end=0.369453
+OPTFAIL att=0 ret=-1008 iters=500 cost=4.95543 p=(14.0987,6.8124) v=(0.122434,0.3718) a=(-0.147479,-0.250495) s0=0 s_end=0.3 pe=(14.1707,7.17071) w_obs=1000
+ACCEPT att=0 T=5.64753 ret=1 iters=68 cost=6.77576 vmax=0.996023 amax=0.543165 s0=0.0333056 s_end=3.03331
+ACCEPT att=0 T=5.1368 ret=1 iters=114 cost=5.97334 vmax=1.00247 amax=0.550707 s0=0.0526206 s_end=3.05262
+ACCEPT att=0 T=4.66124 ret=1 iters=120 cost=5.54662 vmax=1.05771 amax=0.675693 s0=0 s_end=3
+ACCEPT att=0 T=4.10471 ret=1 iters=134 cost=5.42652 vmax=1.14596 amax=0.887913 s0=0 s_end=2.9
+ACCEPT att=0 T=3.45353 ret=1 iters=140 cost=5.78384 vmax=1.24748 amax=1.00871 s0=0 s_end=2.5
+ACCEPT att=0 T=2.80125 ret=1 iters=180 cost=6.59788 vmax=1.31108 amax=0.953932 s0=0.0787002 s_end=2.0787
+ACCEPT att=0 T=2.20885 ret=1 iters=237 cost=7.02121 vmax=1.26392 amax=0.991831 s0=0.0642571 s_end=1.46426
+ACCEPT att=0 T=3.64813 ret=1 iters=157 cost=5.94271 vmax=1.06353 amax=0.851831 s0=0.0346277 s_end=0.834628
+ACCEPT att=0 T=3.1535 ret=1 iters=156 cost=5.45793 vmax=0.825382 amax=0.825622 s0=0 s_end=0.3
+ACCEPT att=0 T=3.8355 ret=1 iters=383 cost=8.21543 vmax=0.53575 amax=0.554732 s0=0.0426825 s_end=0.542682
+ACCEPT att=0 T=3.23869 ret=1 iters=376 cost=7.5395 vmax=0.301209 amax=0.36032 s0=0.0412261 s_end=0.341226
+OPTFAIL att=0 ret=-1008 iters=500 cost=10.6331 p=(14.2022,3.36197) v=(0.163275,-0.122874) a=(0.116647,0.13781) s0=0 s_end=2.9 pe=(14.205,0.605025) w_obs=1000
+ACCEPT att=0 T=5.6458 ret=1 iters=102 cost=6.7864 vmax=0.997925 amax=0.545284 s0=0.0452221 s_end=3.04522
+ACCEPT att=0 T=5.13967 ret=1 iters=117 cost=5.98021 vmax=1.003 amax=0.551047 s0=0.0638036 s_end=3.0638
+ACCEPT att=0 T=4.65888 ret=1 iters=116 cost=5.54416 vmax=1.05507 amax=0.674294 s0=0 s_end=3
+ACCEPT att=0 T=4.03425 ret=1 iters=154 cost=5.37213 vmax=1.12471 amax=0.885797 s0=0.00217259 s_end=2.80217
+ACCEPT att=0 T=3.38573 ret=1 iters=160 cost=5.72108 vmax=1.22214 amax=0.990759 s0=0 s_end=2.4
+ACCEPT att=0 T=2.74021 ret=1 iters=202 cost=6.48294 vmax=1.27819 amax=0.918945 s0=0.0789196 s_end=1.97892
+ACCEPT att=0 T=2.13924 ret=1 iters=243 cost=6.8497 vmax=1.22043 amax=0.984679 s0=0.0516124 s_end=1.35161
+ACCEPT att=0 T=1.74045 ret=1 iters=318 cost=4.78474 vmax=1.00671 amax=0.932301 s0=0.000342885 s_end=0.800343
+ACCEPT att=0 T=1.39221 ret=1 iters=239 cost=2.6859 vmax=0.684879 amax=0.731982 s0=0.0232264 s_end=0.423226
+ACCEPT att=0 T=1.83504 ret=1 iters=136 cost=2.12386 vmax=0.351436 amax=0.361948 s0=0.0778696 s_end=0.37787
+OPTFAIL att=0 ret=-1008 iters=500 cost=2.54967 p=(14.3003,6.51014) v=(-0.00128877,0.22026) a=(0.00177357,0.0355397) s0=0.0101389 s_end=0.310139 pe=(14.3,6.81014) w_obs=1000
+ACCEPT att=0 T=5.67472 ret=1 iters=70 cost=6.80965 vmax=1.00632 amax=0.54609 s0=0 s_end=3
+ACCEPT att=0 T=5.15232 ret=1 iters=95 cost=5.991 vmax=1.00825 amax=0.552372 s0=0 s_end=3
+ACCEPT att=0 T=4.56485 ret=1 iters=114 cost=5.44805 vmax=1.02847 amax=0.677603 s0=0.0801668 s_end=2.98017
+ACCEPT att=0 T=3.95548 ret=1 iters=105 cost=5.29831 vmax=1.10094 amax=0.876486 s0=0 s_end=2.6
+ACCEPT att=0 T=3.30432 ret=1 iters=128 cost=5.64468 vmax=1.19299 amax=0.967935 s0=0.0892354 s_end=2.38924
+ACCEPT att=0 T=2.69657 ret=1 iters=186 cost=6.28469 vmax=1.24346 amax=0.875844 s0=0 s_end=1.8
+ACCEPT att=0 T=2.13428 ret=1 iters=223 cost=6.43275 vmax=1.1812 amax=0.950412 s0=0 s_end=1.2
+ACCEPT att=0 T=3.4639 ret=1 iters=166 cost=5.44054 vmax=0.973436 amax=0.801904 s0=0.0737097 s_end=0.77371
+ACCEPT att=0 T=3.43294 ret=1 iters=145 cost=4.79689 vmax=0.732211 amax=0.68235 s0=0.0966708 s_end=0.396671
+ACCEPT att=0 T=2.81061 ret=1 iters=298 cost=3.91132 vmax=0.496326 amax=0.519176 s0=0.00113247 s_end=0.301132
+ACCEPT att=0 T=6.9272 ret=1 iters=325 cost=10.9415 vmax=0.904212 amax=0.498188 s0=0 s_end=2.9
+OPTFAIL att=0 ret=-1008 iters=500 cost=10.2889 p=(14.3449,3.20976) v=(0.133581,-0.17978) a=(0.324204,-0.117612) s0=0.0902434 s_end=2.89024 pe=(14.2119,0.611924) w_obs=1000
+ACCEPT att=0 T=5.57819 ret=1 iters=80 cost=6.64664 vmax=0.9931 amax=0.539501 s0=0.0759596 s_end=3.07596
+ACCEPT att=0 T=5.11877 ret=1 iters=110 cost=5.95348 vmax=1.02538 amax=0.558709 s0=0 s_end=3
+ACCEPT att=0 T=4.5585 ret=1 iters=112 cost=5.48674 vmax=1.06204 amax=0.715108 s0=0.0323091 s_end=3.03231
+ACCEPT att=0 T=4.03907 ret=1 iters=126 cost=5.46433 vmax=1.16728 amax=0.911476 s0=0.0894924 s_end=2.98949
+ACCEPT att=0 T=3.38518 ret=1 iters=157 cost=5.90896 vmax=1.27029 amax=1.01859 s0=0.0892986 s_end=2.5893
+ACCEPT att=0 T=2.7794 ret=1 iters=195 cost=6.6757 vmax=1.3303 amax=0.938955 s0=0.0148725 s_end=2.01487
+ACCEPT att=0 T=2.20141 ret=1 iters=254 cost=7.04448 vmax=1.27453 amax=1.00202 s0=0.0112205 s_end=1.41122
+ACCEPT att=0 T=3.71403 ret=1 iters=181 cost=5.86242 vmax=1.06665 amax=0.836311 s0=0 s_end=0.8
+ACCEPT att=0 T=3.57747 ret=1 iters=149 cost=5.73554 vmax=0.834253 amax=0.809811 s0=0.0561804 s_end=0.35618
+OPTFAIL att=0 ret=-1008 iters=500 cost=3.1741 p=(14.2871,6.50614) v=(-0.0010705,0.568219) a=(-0.053931,-0.222486) s0=0.00614448 s_end=0.306144 pe=(14.3,6.80614) w_obs=1000
+ACCEPT att=0 T=5.7032 ret=1 iters=82 cost=6.84416 vmax=1.01655 amax=0.548883 s0=0 s_end=3
+ACCEPT att=0 T=5.18065 ret=1 iters=111 cost=6.02459 vmax=1.01856 amax=0.555343 s0=0 s_end=3
+ACCEPT att=0 T=4.62887 ret=1 iters=126 cost=5.51693 vmax=1.0501 amax=0.680209 s0=0.0339732 s_end=3.03397
+ACCEPT att=0 T=3.95713 ret=1 iters=140 cost=5.32308 vmax=1.10768 amax=0.886818 s0=0.0697635 s_end=2.76976
+ACCEPT att=0 T=3.29536 ret=1 iters=147 cost=5.67972 vmax=1.19832 amax=0.974094 s0=0.04663 s_end=2.34663
+ACCEPT att=0 T=2.72888 ret=1 iters=199 cost=6.24485 vmax=1.25239 amax=0.875469 s0=0 s_end=1.8
+ACCEPT att=0 T=2.16232 ret=1 iters=224 cost=6.48976 vmax=1.19515 amax=0.951069 s0=0 s_end=1.2
+ACCEPT att=0 T=3.66606 ret=1 iters=169 cost=5.65212 vmax=0.993331 amax=0.803347 s0=0.0449643 s_end=0.744964
+ACCEPT att=0 T=3.50384 ret=1 iters=152 cost=5.11305 vmax=0.763602 amax=0.721968 s0=0.0802207 s_end=0.380221
+ACCEPT att=0 T=2.67819 ret=1 iters=306 cost=3.92637 vmax=0.523963 amax=0.562813 s0=0.000353044 s_end=0.300353
+OPTFAIL att=0 ret=-1008 iters=500 cost=11.0399 p=(14.3117,3.30322) v=(0.032773,-0.272762) a=(0.0701912,0.27488) s0=0 s_end=2.9 pe=(14.205,0.605025) w_obs=1000
+ACCEPT att=0 T=5.75652 ret=1 iters=133 cost=6.84409 vmax=1.04744 amax=0.663948 s0=0.0032213 s_end=3.00322
+ACCEPT att=0 T=5.32703 ret=1 iters=141 cost=6.22891 vmax=1.03414 amax=0.618131 s0=0 s_end=3
+ACCEPT att=0 T=4.79058 ret=1 iters=123 cost=5.67408 vmax=1.04331 amax=0.659896 s0=0 s_end=3
+ACCEPT att=0 T=4.32913 ret=1 iters=136 cost=5.4933 vmax=1.13205 amax=0.851711 s0=0 s_end=3
+ACCEPT att=0 T=3.67316 ret=1 iters=163 cost=5.6734 vmax=1.22962 amax=1.001 s0=0.0944033 s_end=2.7944
+ACCEPT att=0 T=3.03408 ret=1 iters=168 cost=6.37817 vmax=1.31756 amax=1.00731 s0=0 s_end=2.2
+ACCEPT att=0 T=2.43365 ret=1 iters=206 cost=7.06382 vmax=1.31751 amax=0.951752 s0=0 s_end=1.6
+ACCEPT att=0 T=3.95446 ret=1 iters=166 cost=6.78485 vmax=1.18365 amax=0.889126 s0=0 s_end=1
+ACCEPT att=0 T=3.84578 ret=1 iters=192 cost=6.79195 vmax=0.996593 amax=0.891518 s0=0.0774372 s_end=0.577437
+OPTFAIL att=0 ret=-1008 iters=500 cost=5.37304 p=(14.3096,6.41014) v=(-0.0830785,0.740332) a=(-0.112272,-0.125524) s0=0 s_end=0.3 pe=(14.3,6.8) w_obs=1000
+ACCEPT att=0 T=5.6619 ret=1 iters=73 cost=6.79429 vmax=1.00176 amax=0.544949 s0=0 s_end=3
+ACCEPT att=0 T=5.13978 ret=1 iters=103 cost=5.97648 vmax=1.00369 amax=0.55115 s0=0 s_end=3
+ACCEPT att=0 T=4.56628 ret=1 iters=116 cost=5.44803 vmax=1.02792 amax=0.676396 s0=0 s_end=2.8
+ACCEPT att=0 T=3.94246 ret=1 iters=128 cost=5.28728 vmax=1.09659 amax=0.875652 s0=0 s_end=2.6
+ACCEPT att=0 T=3.30115 ret=1 iters=152 cost=5.62947 vmax=1.18951 amax=0.964018 s0=0 s_end=2.2
+ACCEPT att=0 T=2.68545 ret=1 iters=211 cost=6.28006 vmax=1.2386 amax=0.872481 s0=0.00225431 s_end=1.80225
+ACCEPT att=0 T=2.12167 ret=1 iters=213 cost=6.41038 vmax=1.17447 amax=0.950011 s0=0 s_end=1.2
+ACCEPT att=0 T=3.3573 ret=1 iters=163 cost=5.34138 vmax=0.9644 amax=0.802641 s0=0.0865605 s_end=0.78656
+ACCEPT att=0 T=2.88925 ret=1 iters=149 cost=4.31694 vmax=0.717118 amax=0.689718 s0=0 s_end=0.3
+ACCEPT att=0 T=2.41247 ret=1 iters=329 cost=3.09986 vmax=0.460554 amax=0.436556 s0=0 s_end=0.3
+ACCEPT att=0 T=7.10788 ret=1 iters=348 cost=11.0621 vmax=0.895901 amax=0.504494 s0=0 s_end=2.9
+ACCEPT att=0 T=3.00617 ret=1 iters=384 cost=7.78995 vmax=0.23183 amax=0.310945 s0=0.0652138 s_end=0.365214
+ACCEPT att=0 T=6.32862 ret=1 iters=468 cost=10.1602 vmax=0.886186 amax=0.504032 s0=0.0271813 s_end=2.42718
+OPTFAIL att=0 ret=-1008 iters=500 cost=9.5383 p=(14.4888,3.09488) v=(0.194541,-0.183608) a=(0.17822,-0.397636) s0=0.00512379 s_end=2.60512 pe=(14.2135,0.613534) w_obs=1000
+ACCEPT att=0 T=6.40592 ret=1 iters=140 cost=8.33662 vmax=1.06822 amax=0.660681 s0=0 s_end=3
+
+[e3_seed1] seed=1 density=0.12 attempt=0 outcome=coverage_threshold success=yes wall=166.4 s
+  coverage=0.9564 (aux 0.9642) known_free=4189/4380 t_cov_threshold=84.5000 end_time=84.5000 s distance=47.0253 m
+  collisions=0 min_clearance=0.4946 m max_speed=1.7110 m/s
+  replans=170 (periodic=160, reached_goal=0, target_lost=6, path_conflict=0, plan_failure=4, traj_end=0) replan_ms(mean/max)=687.8/4088.2
+  traj_plans=109 short_skips=0 minco_calls=120 minco_opt_fail=11 check_fail=0 (coll=0, v=0, a=0, max_coll_s=0, max_v=0.000, max_a=0.000) retries=0 minco_ms(mean/max)=949.0/2717.9 mpc_ms(mean/max)=29.0/37.3
+  traj_vmax=1.865 traj_amax=1.538 traj_planmap_coll=0 traj_truth_coll=0 traj_min_truth_clr=0.313 track_rmse=0.018 track_max=0.059 replay_bad=0 max_abs_u=5.000
+  switches=21 blacklist=11 stuck_events=0 plan_fail_events=11
+
+[e3_seed1_nofrontier] seed=1 density=0.120 attempt=0 outcome=timeout success=no wall=429.1 s
+  coverage=0.9947 (aux 1.0000) known_free=4357/4380 t_cov_threshold=-1.0000 end_time=300.0000 s distance=96.6491 m
+  collisions=0 min_clearance=0.4946 m max_speed=1.7110 m/s
+  replans=600 (periodic=574, reached_goal=0, target_lost=8, path_conflict=1, plan_failure=17, traj_end=0) replan_ms(mean/max)=461.9/4928.7
+  traj_plans=240 short_skips=0 minco_calls=267 minco_opt_fail=27 check_fail=0 (coll=0, v=0, a=0, max_coll_s=0, max_v=0.000, max_a=0.000) retries=0 minco_ms(mean/max)=1011.8/2810.2 mpc_ms(mean/max)=25.1/35.0
+  traj_vmax=1.865 traj_amax=1.538 traj_planmap_coll=0 traj_truth_coll=0 traj_min_truth_clr=0.287 track_rmse=0.016 track_max=0.059 replay_bad=0 max_abs_u=5.000
+  switches=40 blacklist=27 stuck_events=0 plan_fail_events=27
+
+----- E3 results (parallel jobs=2, wall=429.1 s) -----
+G1 local trajectories collision-free (plan map + truth map): traj_plans=349 planmap_coll_samples=0 truth_coll_samples=0 min_traj_truth_clearance=0.3 m => PASS
+G2 MPC state driven by Plant: runs_with_replay_bad=0 mpc_solves=7691 max_abs_u=5.0000 (u_max=5.0000) => PASS
+G3 E2 vs E3 comparison: rows=1 missing_E2_baseline=0 invalid_standard_runs=0 (E2 baseline: out/e2/e2_summary.csv) => PASS
+T1 SDF equivalence: max_abs_diff=0.0000 m => PASS
+
+E3 summary: 3/3 gates PASS (T1 PASS)

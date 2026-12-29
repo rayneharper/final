@@ -1,0 +1,4 @@
+gate,name,pass,detail
+G1,no_frontier_termination,1,"runs_no_frontier=6;runs=12"
+G2,truth_collisions_zero,1,"total_collisions=0;min_clearance=0.373697"
+G3,rolling_records_and_plant_replay,1,"violations=0"

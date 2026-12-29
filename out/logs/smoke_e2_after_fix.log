@@ -1,0 +1,71 @@
+===== E2: rolling closed-loop (simple path follower) =====
+confirmed params: T_replan=0.5 s, coverage_threshold=0.95, timeout=300 s, sensor sync=T_replan
+follower: v_max=2 m/s, u_max=5 m/s^2, k_v=8, k_ct=2, a_dec=1.2, stop_margin=0.5 m, reach_tol=0.65 m, k_clear=2
+plant: k_drag=0.5, tau_lag=0.1, dt_sub=0.001, dt_mpc=0.05
+
+[e2_seed1] seed=1 density=0.12 attempt=0 outcome=coverage_threshold success=yes
+  coverage=0.9500 (aux 0.9636) known_free=4161/4380 t_cov_threshold=115.0000 end_time=115.0000 s distance=46.6918 m
+  collisions=0 min_clearance=0.3738 m max_speed=2.1028 m/s
+  replans=231 (periodic=221, reached_goal=0, target_lost=3, path_conflict=7, plan_failure=0) replan_ms(mean/max)=3.394/4.474 switches=14 blacklist=2 stuck_events=2 plan_fail_events=0 replay_bad=0
+
+[e2_seed2] seed=2 density=0.140 attempt=0 outcome=coverage_threshold success=yes
+  coverage=0.9501 (aux 0.9654) known_free=4230/4452 t_cov_threshold=121.0000 end_time=121.0000 s distance=39.9946 m
+  collisions=0 min_clearance=0.3739 m max_speed=1.9585 m/s
+  replans=243 (periodic=232, reached_goal=0, target_lost=7, path_conflict=4, plan_failure=0) replan_ms(mean/max)=5.477/7.784 switches=14 blacklist=2 stuck_events=2 plan_fail_events=0 replay_bad=0
+
+[e2_seed3] seed=3 density=0.160 attempt=0 outcome=coverage_threshold success=yes
+  coverage=0.9511 (aux 0.9603) known_free=4198/4414 t_cov_threshold=158.0000 end_time=158.0000 s distance=60.2136 m
+  collisions=0 min_clearance=0.4223 m max_speed=2.0988 m/s
+  replans=317 (periodic=300, reached_goal=0, target_lost=8, path_conflict=9, plan_failure=0) replan_ms(mean/max)=5.236/7.460 switches=19 blacklist=1 stuck_events=1 plan_fail_events=0 replay_bad=0
+
+[e2_seed4] seed=4 density=0.180 attempt=0 outcome=coverage_threshold success=yes
+  coverage=0.9510 (aux 0.9561) known_free=4132/4345 t_cov_threshold=124.0000 end_time=124.0000 s distance=51.7263 m
+  collisions=0 min_clearance=0.4224 m max_speed=2.0587 m/s
+  replans=249 (periodic=231, reached_goal=0, target_lost=5, path_conflict=13, plan_failure=0) replan_ms(mean/max)=4.672/6.291 switches=16 blacklist=0 stuck_events=0 plan_fail_events=0 replay_bad=0
+
+[e2_seed5] seed=5 density=0.120 attempt=0 outcome=coverage_threshold success=yes
+  coverage=0.9518 (aux 0.9580) known_free=4210/4423 t_cov_threshold=129.0000 end_time=129.0000 s distance=53.6401 m
+  collisions=0 min_clearance=0.4002 m max_speed=2.1501 m/s
+  replans=259 (periodic=244, reached_goal=0, target_lost=4, path_conflict=11, plan_failure=0) replan_ms(mean/max)=5.440/7.917 switches=21 blacklist=2 stuck_events=2 plan_fail_events=0 replay_bad=0
+
+[e2_seed6] seed=6 density=0.140 attempt=0 outcome=coverage_threshold success=yes
+  coverage=0.9537 (aux 0.9646) known_free=4245/4451 t_cov_threshold=103.5000 end_time=103.5000 s distance=40.9988 m
+  collisions=0 min_clearance=0.3745 m max_speed=1.9610 m/s
+  replans=208 (periodic=194, reached_goal=0, target_lost=4, path_conflict=10, plan_failure=0) replan_ms(mean/max)=5.489/6.843 switches=14 blacklist=0 stuck_events=0 plan_fail_events=0 replay_bad=0
+
+[e2_seed1_nofrontier] seed=1 density=0.120 attempt=0 outcome=no_frontier success=yes
+  coverage=0.9954 (aux 1.0000) known_free=4360/4380 t_cov_threshold=-1.0000 end_time=140.0000 s distance=56.1112 m
+  collisions=0 min_clearance=0.3738 m max_speed=2.1028 m/s
+  replans=281 (periodic=262, reached_goal=0, target_lost=10, path_conflict=9, plan_failure=0) replan_ms(mean/max)=3.487/5.382 switches=24 blacklist=2 stuck_events=2 plan_fail_events=0 replay_bad=0
+
+[e2_seed2_nofrontier] seed=2 density=0.140 attempt=0 outcome=no_frontier success=yes
+  coverage=0.9962 (aux 1.0000) known_free=4435/4452 t_cov_threshold=-1.0000 end_time=195.0000 s distance=71.4999 m
+  collisions=0 min_clearance=0.3739 m max_speed=2.0961 m/s
+  replans=391 (periodic=372, reached_goal=0, target_lost=10, path_conflict=9, plan_failure=0) replan_ms(mean/max)=5.288/7.580 switches=19 blacklist=2 stuck_events=2 plan_fail_events=0 replay_bad=0
+
+[e2_seed3_nofrontier] seed=3 density=0.160 attempt=0 outcome=no_frontier success=yes
+  coverage=0.9986 (aux 1.0000) known_free=4408/4414 t_cov_threshold=-1.0000 end_time=220.0000 s distance=88.0413 m
+  collisions=0 min_clearance=0.3743 m max_speed=2.0988 m/s
+  replans=441 (periodic=415, reached_goal=0, target_lost=13, path_conflict=13, plan_failure=0) replan_ms(mean/max)=4.766/7.520 switches=27 blacklist=1 stuck_events=1 plan_fail_events=0 replay_bad=0
+
+[e2_seed4_nofrontier] seed=4 density=0.180 attempt=0 outcome=no_frontier success=yes
+  coverage=0.9963 (aux 1.0000) known_free=4329/4345 t_cov_threshold=-1.0000 end_time=164.5000 s distance=63.0177 m
+  collisions=0 min_clearance=0.3739 m max_speed=2.0587 m/s
+  replans=330 (periodic=304, reached_goal=0, target_lost=11, path_conflict=15, plan_failure=0) replan_ms(mean/max)=4.434/7.509 switches=22 blacklist=0 stuck_events=0 plan_fail_events=0 replay_bad=0
+
+[e2_seed5_nofrontier] seed=5 density=0.120 attempt=0 outcome=no_frontier success=yes
+  coverage=0.9977 (aux 1.0000) known_free=4413/4423 t_cov_threshold=-1.0000 end_time=197.5000 s distance=81.0140 m
+  collisions=0 min_clearance=0.4002 m max_speed=2.1501 m/s
+  replans=396 (periodic=374, reached_goal=0, target_lost=7, path_conflict=15, plan_failure=0) replan_ms(mean/max)=5.229/7.809 switches=28 blacklist=2 stuck_events=2 plan_fail_events=0 replay_bad=0
+
+[e2_seed6_nofrontier] seed=6 density=0.140 attempt=0 outcome=no_frontier success=yes
+  coverage=0.9946 (aux 1.0000) known_free=4427/4451 t_cov_threshold=-1.0000 end_time=183.0000 s distance=72.4966 m
+  collisions=0 min_clearance=0.3737 m max_speed=2.0606 m/s
+  replans=367 (periodic=343, reached_goal=0, target_lost=11, path_conflict=13, plan_failure=0) replan_ms(mean/max)=5.642/7.312 switches=23 blacklist=0 stuck_events=0 plan_fail_events=0 replay_bad=0
+
+----- E2 results -----
+G1 no-frontier termination : runs_with_no_frontier=6/12 runs => PASS
+G2 truth collisions        : total=0 min_clearance=0.374 m => PASS
+G3 rolling records + plant replay : violations=0 => PASS
+
+E2 summary: 3/3 gates PASS

@@ -1,0 +1,33 @@
+===== E1: frontier detection, clustering, target selection =====
+params: lambda=0.5 (per-decision max normalization); min_frontier_size=3; hysteresis=0.20; T_stuck=10 s; blacklist=30 s (temporary)
+partial-map snapshots: 13 (6 seeds; seed 1 has 3 scan steps)
+[snap seed=1 step=1] robot=(1.5,1.5) frontier=55 unreach=6 clusters(before/small/kept)=1/0/1 | lam0.5=#0 (L=3.960, G=806, J=0.500) | lam0=#0 (L=3.960, G=806, J=1.000)
+[snap seed=1 step=2] robot=(4.7,4.1) frontier=131 unreach=35 clusters(before/small/kept)=3/0/3 | lam0.5=#0 (L=2.131, G=395, J=0.293) | lam0=#0 (L=2.131, G=395, J=0.502)
+[snap seed=1 step=3] robot=(1.5,6.7) frontier=121 unreach=40 clusters(before/small/kept)=4/0/4 | lam0.5=#3 (L=3.628, G=200, J=0.363) | lam0=#3 (L=3.628, G=200, J=0.468)
+[snap seed=2 step=1] robot=(1.5,1.5) frontier=66 unreach=9 clusters(before/small/kept)=2/0/2 | lam0.5=#1 (L=4.077, G=810, J=0.487) | lam0=#1 (L=4.077, G=810, J=0.987)
+[snap seed=2 step=2] robot=(4.7,4.1) frontier=107 unreach=18 clusters(before/small/kept)=5/0/5 | lam0.5=#2 (L=4.131, G=825, J=0.316) | lam0=#3 (L=3.746, G=466, J=0.740)
+[snap seed=3 step=1] robot=(1.5,1.5) frontier=46 unreach=11 clusters(before/small/kept)=3/0/3 | lam0.5=#1 (L=4.111, G=778, J=0.476) | lam0=#1 (L=4.111, G=778, J=0.976)
+[snap seed=3 step=2] robot=(4.7,4.1) frontier=111 unreach=25 clusters(before/small/kept)=6/0/6 | lam0.5=#5 (L=3.649, G=740, J=0.390) | lam0=#1 (L=2.814, G=140, J=0.666)
+[snap seed=4 step=1] robot=(1.5,1.5) frontier=57 unreach=10 clusters(before/small/kept)=3/1/2 | lam0.5=#1 (L=4.111, G=719, J=0.495) | lam0=#1 (L=4.111, G=719, J=0.995)
+[snap seed=4 step=2] robot=(4.7,4.1) frontier=110 unreach=24 clusters(before/small/kept)=7/2/5 | lam0.5=#3 (L=3.297, G=516, J=0.454) | lam0=#3 (L=3.297, G=516, J=0.773)
+[snap seed=5 step=1] robot=(1.5,1.5) frontier=42 unreach=9 clusters(before/small/kept)=3/1/2 | lam0.5=#0 (L=4.228, G=801, J=0.500) | lam0=#1 (L=4.083, G=559, J=0.966)
+[snap seed=5 step=2] robot=(4.7,4.1) frontier=120 unreach=20 clusters(before/small/kept)=6/1/5 | lam0.5=#1 (L=2.214, G=267, J=0.296) | lam0=#1 (L=2.214, G=267, J=0.492)
+[snap seed=6 step=1] robot=(1.5,1.5) frontier=70 unreach=19 clusters(before/small/kept)=3/0/3 | lam0.5=#1 (L=4.180, G=717, J=0.500) | lam0=#2 (L=3.980, G=352, J=0.952)
+[snap seed=6 step=2] robot=(4.1,4.7) frontier=146 unreach=30 clusters(before/small/kept)=6/1/5 | lam0.5=#1 (L=4.000, G=872, J=0.328) | lam0=#3 (L=3.531, G=474, J=0.731)
+
+[G4 unreachable filtering]
+  S1 enclosed pocket : raw=6 unreach=6 kept=0 (expect raw>0, unreach==raw, kept=0)
+  S2 wall-separated  : raw=28 unreach=28 kept=0 (expect raw>0, unreach==raw, kept=0)
+  S3 mixed           : raw=38 unreach=28 kept=1 kept_size=10 (expect kept=1, only near-side cluster)
+
+----- E1 results -----
+G1 frontier detection/clustering vs reference : bad=0 over 13 snapshots (kept clusters=46, dropped_small=6, raw frontier cells=1182, unreachable=256) => PASS
+G2 representative passable & A*-reachable : violations=0 over 46 clusters => PASS
+G3 selection (lambda=0 -> min L, lambda=0.5 -> min J, gain check) : violations=0 over 13 snapshots (13 with target, 12 with >=2 candidates, 5 where lambda=0.5 picks a different cluster than lambda=0) => PASS
+G4 unreachable frontiers filtered : violations=0 (S1/S2/S3) => PASS
+T1 min_frontier_size filter : bad=0 (size@3=3, kept@4=0, dropped_small@4=1) => PASS
+T2 hysteresis rule : bad=0 (steps=23, kept_by_hysteresis=1, switches=1, final_target=#1) => PASS
+T3 stuck/blacklist lifecycle : bad=0 => PASS
+T4 plan-failure blacklist : bad=0 => PASS
+
+E1 summary: 4/4 gates PASS (extra checks: 4/4)

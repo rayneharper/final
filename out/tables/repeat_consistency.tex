@@ -1,0 +1,14 @@
+% Requires \usepackage{booktabs}
+\begin{table}[htbp]
+\centering
+\caption{E4 repeat-consistency check (same configuration run twice)}
+\label{tab:repeat\_consistency}
+\begin{tabular}{lrrrrrrrl}
+\toprule
+pair & metrics\_fields\_compared & metrics\_mismatch\_fields & log\_rows\_compared & log\_cells\_compared & log\_mismatch\_cells & log\_max\_abs\_diff & wall\_time\_excluded & verdict \\
+\midrule
+e3\_seed1 vs e4\_repeat\_seed1 & 46 & 0 & 991 vs 991 & 20811 & 0 & 0 & replan\_ms\_*, minco\_ms\_*, mpc\_ms\_*; log col replan\_ms & IDENTICAL \\
+e4\_lambda0\_seed1 vs e4\_repeat\_lambda0\_seed1 & 46 & 0 & 1701 vs 1701 & 35721 & 0 & 0 & replan\_ms\_*, minco\_ms\_*, mpc\_ms\_*; log col replan\_ms & IDENTICAL \\
+\bottomrule
+\end{tabular}
+\end{table}

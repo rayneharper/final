@@ -1,0 +1,6 @@
+gate,name,pass,detail
+G1,local_traj_collision_free_plan_and_truth,1,"traj_plans=1889;planmap_coll_samples=0;truth_coll_samples=0;min_traj_truth_clearance=0.199028"
+G2,mpc_plant_replay_and_u_box,1,"replay_bad_runs=0;mpc_solves=20102;max_abs_u=5"
+G3,e2_vs_e3_same_seeds,1,"rows=6;missing_e2=0;invalid_standard_runs=0"
+T1,sdf_fast_edt_equivalence,1,"max_abs_diff=3.55271e-15"
+T2,sdf_border_continuity,1,"max_step_on=0.02;max_step_off=9.82;step=0.02"

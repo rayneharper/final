@@ -1,0 +1,21 @@
+{
+  "tag": "e3_seed1",
+  "seed": 1,
+  "density": 0.12,
+  "controller": "minco_mpc",
+  "world": {"width": 20, "height": 10, "resolution": 0.2, "inflate_radius": 0.4, "start": [1.5, 1.5]},
+  "sensor": {"range": 4, "num_rays": 360, "noise": 0, "sync": "t_replan"},
+  "timing": {"dt_mpc": 0.05, "t_replan": 0.5, "min_replan_gap": 0.1},
+  "termination": {"coverage_threshold": 0.95, "timeout": 300},
+  "failure_handling": {"max_consecutive_stuck": 5, "max_consecutive_plan_fail": 5, "plan_fail_budget_per_frontier": 3, "nonconverged_accepted_if_postcheck_passes": true},
+  "selector": {"lambda": 0.5, "hysteresis": 0.2, "t_stuck": 10, "blacklist_duration": 30, "min_frontier_size": 3, "progress_eps": 1e-06},
+  "plant": {"k_drag": 0.5, "tau_lag": 0.1, "dt_sub": 0.001},
+  "minco_mpc": {
+    "l_horizon": 3, "endpoint_clearance": 0.4, "min_horizon": 0.3, "reach_tol": 0.65,
+    "weights": {"energy": 1, "time": 1, "obstacle": 1000, "velocity": 100, "acceleration": 10, "d_safe": 0.4, "v_max": 2, "a_max": 5, "samples_per_piece": 16, "boundary_obstacle": true},
+    "opt": {"piece_num": 12, "v_ref": 1, "T_min": 0.4, "mem_size": 32, "past": 3, "max_iterations": 500, "delta": 1e-06, "g_epsilon": 1e-06, "min_step": 1e-32},
+    "check": {"dt": 0.01, "v_tol": 1.05, "a_tol": 1.05},
+    "retry": {"max_obstacle_retries": 3, "factor": 10},
+    "mpc": {"dt": 0.05, "horizon": 20, "q_pos": 10, "q_vel": 1, "r_acc": 0.1, "u_max": 5, "max_sweeps": 300, "tol": 1e-09}
+  }
+}

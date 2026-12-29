@@ -1,0 +1,9 @@
+gate,name,pass,detail
+G1,frontier_clustering_vs_reference,1,"bad=0;snapshots=13;kept_clusters=46;dropped_small=6;frontier_cells=1182;unreachable_cells=256"
+G2,representative_passable_reachable,1,"violations=0;clusters=46"
+G3,selection_lambda0_nearest,1,"violations=0;snapshots=13;with_target=13;multi_candidate=12;different_pick=5"
+G4,unreachable_frontier_filtered,1,"violations=0;S1_raw=6;S1_unreach=6;S1_kept=0;S2_raw=28;S2_unreach=28;S2_kept=0;S3_raw=38;S3_unreach=28;S3_kept=1"
+EXPLAN,min_frontier_size_filter,1,"bad=0;size_at_3=3;kept_at_4=0;dropped_small_at_4=1"
+EXPLAN,hysteresis_rule,1,"bad=0;steps=23;kept_by_hysteresis=1;switches=1;final_target=1"
+EXPLAN,stuck_blacklist_lifecycle,1,"bad=0"
+EXPLAN,plan_failure_blacklist,1,"bad=0"

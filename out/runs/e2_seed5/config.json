@@ -1,0 +1,13 @@
+{
+  "tag": "e2_seed5",
+  "seed": 5,
+  "density": 0.12,
+  "world": {"width": 20, "height": 10, "resolution": 0.2, "inflate_radius": 0.4, "start": [1.5, 1.5]},
+  "sensor": {"range": 4, "num_rays": 360, "noise": 0, "sync": "t_replan"},
+  "timing": {"dt_mpc": 0.05, "t_replan": 0.5, "min_replan_gap": 0.1},
+  "termination": {"coverage_threshold": 0.95, "timeout": 300},
+  "follower": {"v_max": 2, "u_max": 5, "k_v": 8, "k_ct": 2, "a_dec": 1.2, "stop_margin": 0.5, "reach_tol": 0.65, "k_clear": 2, "clearance_range": 1},
+  "failure_handling": {"max_consecutive_stuck": 5, "max_consecutive_plan_fail": 5},
+  "selector": {"lambda": 0.5, "hysteresis": 0.2, "t_stuck": 10, "blacklist_duration": 30, "min_frontier_size": 3, "progress_eps": 1e-06},
+  "plant": {"k_drag": 0.5, "tau_lag": 0.1, "dt_sub": 0.001}
+}

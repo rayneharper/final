@@ -1,0 +1,35 @@
+===== E3: rolling closed-loop (MINCO local trajectory + hw2 MPC) =====
+confirmed params: dt_mpc=0.05 s, MPC horizon=20 (u_max=5 m/s^2, q_pos=10, q_vel=1, r_acc=0.1), T_replan=0.5 s, coverage_threshold=0.95, timeout=300 s, sensor sync=T_replan
+MINCO: L_horizon=3 m, endpoint_clearance=0.4 m, end v=a=0, piece_num=12, v_ref=1, T_min=0.4, max_iterations=500
+cost: energy=1, time=1, obstacle=1000, d_safe=0.4, velocity=100 (v_max=2), acceleration=10 (a_max=5), samples/piece=16
+check: dt=0.01 s, v_tol=1.05, a_tol=1.05, obstacle retries=3 (x10)
+R2/failure handling (confirmed 2026-12-29): SDF border obstacle continuous (default ON), non-converged accepted iff post-check passes, plan-fail budget per frontier=3 (permanently unplannable; only-unplannable => plan_failures); E2 follower unchanged
+plant: k_drag=0.5, tau_lag=0.1, dt_sub=0.001
+
+T1 SDF equivalence (fast EDT vs brute force): cells=5000, blocked=4443, max_abs_diff=3.55271e-15 m => PASS
+T2 SDF border continuity (0.02 m step across all four borders): max_step_on=0.02 m, max_step_off=9.82 m => PASS
+
+[e3_seed1] seed=1 density=0.12 attempt=0 outcome=coverage_threshold success=yes wall=166.0 s
+  coverage=0.9557 (aux 0.9628) known_free=4186/4380 t_cov_threshold=49.5000 end_time=49.5000 s distance=44.1747 m
+  collisions=0 min_clearance=0.4946 m max_speed=1.7560 m/s
+  replans=100 (periodic=92, reached_goal=0, target_lost=7, path_conflict=0, plan_failure=1, traj_end=0) replan_ms(mean/max)=1327.7/22871.3
+  traj_plans=99 short_skips=0 minco_calls=103 minco_opt_fail=6 nonconv_acc=2 check_fail=4 (coll=4, v=0, a=0, max_coll_s=36, max_v=1.234, max_a=5.104) retries=3 minco_ms(mean/max)=1262.3/6862.9 mpc_ms(mean/max)=33.2/35.7
+  traj_vmax=1.902 traj_amax=1.538 traj_planmap_coll=0 traj_truth_coll=0 traj_min_truth_clr=0.313 track_rmse=0.018 track_max=0.059 replay_bad=0 max_abs_u=5.000
+  switches=13 blacklist=1 stuck_events=0 plan_fail_events=1
+
+[e3_seed1_nofrontier] seed=1 density=0.120 attempt=0 outcome=no_frontier success=yes wall=261.6 s
+  coverage=0.9966 (aux 1.0000) known_free=4365/4380 t_cov_threshold=-1.0000 end_time=82.0000 s distance=73.1044 m
+  collisions=0 min_clearance=0.4946 m max_speed=1.9000 m/s
+  replans=165 (periodic=152, reached_goal=0, target_lost=12, path_conflict=0, plan_failure=1, traj_end=0) replan_ms(mean/max)=1251.3/22824.8
+  traj_plans=164 short_skips=0 minco_calls=169 minco_opt_fail=9 nonconv_acc=5 check_fail=5 (coll=4, v=1, a=0, max_coll_s=36, max_v=2.113, max_a=5.104) retries=4 minco_ms(mean/max)=1196.0/6840.5 mpc_ms(mean/max)=33.2/52.3
+  traj_vmax=2.091 traj_amax=1.705 traj_planmap_coll=0 traj_truth_coll=0 traj_min_truth_clr=0.313 track_rmse=0.018 track_max=0.064 replay_bad=0 max_abs_u=1.580
+  switches=17 blacklist=1 stuck_events=0 plan_fail_events=1
+
+----- E3 results (parallel jobs=2, wall=261.6 s) -----
+G1 local trajectories collision-free (plan map + truth map): traj_plans=263 planmap_coll_samples=0 truth_coll_samples=0 min_traj_truth_clearance=0.3 m => PASS
+G2 MPC state driven by Plant: runs_with_replay_bad=0 mpc_solves=2632 max_abs_u=5.0000 (u_max=5.0000) => PASS
+G3 E2 vs E3 comparison: rows=1 missing_E2_baseline=0 invalid_standard_runs=0 (E2 baseline: out/e2/e2_summary.csv) => PASS
+T1 SDF equivalence: max_abs_diff=0.0000 m => PASS
+T2 SDF border continuity: max_step_on=0.0200 m, max_step_off=9.8200 m => PASS
+
+E3 summary: 3/3 gates PASS (T1 PASS, T2 PASS)

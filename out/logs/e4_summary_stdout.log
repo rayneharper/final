@@ -1,0 +1,50 @@
+===== E4 summary =====
+runs loaded: 32/32; missing=[]
+summary: /work/wuyuxuan/final/out/summary.csv
+tables : /work/wuyuxuan/final/out/tables/*.{csv,md,tex}
+
+-- main (lambda=0.5, E3 reused) --
+  seed1: coverage_threshold success=1 cov=0.9557 t_cov=49.5 end=49.5 dist=44.2 coll=0 clr=0.495 replans=100 sw=13 bl=1
+  seed2: coverage_threshold success=1 cov=0.9549 t_cov=80.0 end=80.0 dist=47.4 coll=0 clr=0.516 replans=161 sw=24 bl=6
+  seed3: coverage_threshold success=1 cov=0.9608 t_cov=70.0 end=70.0 dist=48.3 coll=0 clr=0.528 replans=141 sw=13 bl=1
+  seed4: coverage_threshold success=1 cov=0.9512 t_cov=86.0 end=86.0 dist=49.8 coll=0 clr=0.521 replans=173 sw=21 bl=3
+  seed5: coverage_threshold success=1 cov=0.9550 t_cov=48.5 end=48.5 dist=44.4 coll=0 clr=0.517 replans=98 sw=20 bl=0
+  seed6: coverage_threshold success=1 cov=0.9510 t_cov=36.0 end=36.0 dist=31.4 coll=0 clr=0.522 replans=73 sw=13 bl=0
+
+-- compare_lambda0 --
+  seed1: coverage_threshold success=1 cov=0.9557 t_cov=85.0 end=85.0 dist=49.9 coll=0 clr=0.553 replans=171 sw=21 bl=2
+  seed2: coverage_threshold success=1 cov=0.9632 t_cov=83.0 end=83.0 dist=48.6 coll=0 clr=0.515 replans=167 sw=27 bl=6
+  seed3: coverage_threshold success=1 cov=0.9517 t_cov=74.0 end=74.0 dist=58.3 coll=0 clr=0.519 replans=149 sw=27 bl=2
+  seed4: coverage_threshold success=1 cov=0.9519 t_cov=69.0 end=69.0 dist=48.7 coll=0 clr=0.544 replans=139 sw=25 bl=1
+  seed5: coverage_threshold success=1 cov=0.9518 t_cov=69.5 end=69.5 dist=44.3 coll=0 clr=0.532 replans=140 sw=25 bl=1
+  seed6: coverage_threshold success=1 cov=0.9519 t_cov=68.5 end=68.5 dist=46.7 coll=0 clr=0.552 replans=138 sw=29 bl=7
+
+-- sweep_vmax --
+  v_max=1 seed1: coverage_threshold success=1 cov=0.9580 t_cov=59.5 end=59.5 dist=41.4 coll=0 clr=0.553 vmax_act=0.97 replans=120 sw=13 bl=2
+  v_max=1 seed2: coverage_threshold success=1 cov=0.9519 t_cov=50.0 end=50.0 dist=38.0 coll=0 clr=0.537 vmax_act=0.97 replans=101 sw=17 bl=0
+  v_max=1 seed3: coverage_threshold success=1 cov=0.9527 t_cov=131.0 end=131.0 dist=75.2 coll=0 clr=0.522 vmax_act=0.97 replans=263 sw=24 bl=7
+  v_max=1 seed4: coverage_threshold success=1 cov=0.9521 t_cov=57.0 end=57.0 dist=37.5 coll=0 clr=0.571 vmax_act=0.97 replans=115 sw=17 bl=1
+  v_max=1 seed5: coverage_threshold success=1 cov=0.9507 t_cov=68.5 end=68.5 dist=45.3 coll=0 clr=0.526 vmax_act=0.97 replans=138 sw=16 bl=0
+  v_max=1 seed6: coverage_threshold success=1 cov=0.9528 t_cov=77.5 end=77.5 dist=43.4 coll=0 clr=0.532 vmax_act=0.97 replans=156 sw=17 bl=2
+  v_max=2 seed1: coverage_threshold success=1 cov=0.9557 t_cov=49.5 end=49.5 dist=44.2 coll=0 clr=0.495 vmax_act=1.76 replans=100 sw=13 bl=1
+  v_max=2 seed2: coverage_threshold success=1 cov=0.9549 t_cov=80.0 end=80.0 dist=47.4 coll=0 clr=0.516 vmax_act=1.92 replans=161 sw=24 bl=6
+  v_max=2 seed3: coverage_threshold success=1 cov=0.9608 t_cov=70.0 end=70.0 dist=48.3 coll=0 clr=0.528 vmax_act=1.58 replans=141 sw=13 bl=1
+  v_max=2 seed4: coverage_threshold success=1 cov=0.9512 t_cov=86.0 end=86.0 dist=49.8 coll=0 clr=0.521 vmax_act=1.70 replans=173 sw=21 bl=3
+  v_max=2 seed5: coverage_threshold success=1 cov=0.9550 t_cov=48.5 end=48.5 dist=44.4 coll=0 clr=0.517 vmax_act=1.64 replans=98 sw=20 bl=0
+  v_max=2 seed6: coverage_threshold success=1 cov=0.9510 t_cov=36.0 end=36.0 dist=31.4 coll=0 clr=0.522 vmax_act=1.60 replans=73 sw=13 bl=0
+  v_max=3 seed1: coverage_threshold success=1 cov=0.9543 t_cov=44.5 end=44.5 dist=44.0 coll=0 clr=0.496 vmax_act=1.71 replans=90 sw=10 bl=0
+  v_max=3 seed2: coverage_threshold success=1 cov=0.9510 t_cov=37.0 end=37.0 dist=38.8 coll=0 clr=0.554 vmax_act=2.14 replans=75 sw=18 bl=0
+  v_max=3 seed3: coverage_threshold success=1 cov=0.9597 t_cov=70.5 end=70.5 dist=46.9 coll=0 clr=0.528 vmax_act=1.58 replans=142 sw=13 bl=1
+  v_max=3 seed4: coverage_threshold success=1 cov=0.9512 t_cov=53.0 end=53.0 dist=43.8 coll=0 clr=0.559 vmax_act=1.70 replans=107 sw=21 bl=1
+  v_max=3 seed5: coverage_threshold success=1 cov=0.9595 t_cov=48.0 end=48.0 dist=42.7 coll=0 clr=0.517 vmax_act=1.62 replans=97 sw=15 bl=0
+  v_max=3 seed6: coverage_threshold success=1 cov=0.9510 t_cov=36.0 end=36.0 dist=31.4 coll=0 clr=0.522 vmax_act=1.60 replans=73 sw=13 bl=0
+
+-- checks --
+  e4_runs_complete: PASS (expected=32 loaded=32 missing_runs=[] missing_files=[])
+  e3_main_config_identity: PASS (ref_key_params_ok=True; e3_seed1..6_vs_ref_diffs=[])
+  e4_configs_as_designed: PASS (runs_with_unexpected_config=[])
+  run_integrity_valid: PASS (invalid=[]; missing=[])
+  repeat_identical_e4_repeat_seed1: PASS (metrics_mismatch=0; log_rows=991 vs 991; log_mismatch_cells=0; max_abs_diff=0)
+  repeat_identical_e4_repeat_lambda0_seed1: PASS (metrics_mismatch=0; log_rows=1701 vs 1701; log_mismatch_cells=0; max_abs_diff=0)
+
+E4 checks: 6/6 PASS

@@ -1,0 +1,82 @@
+===== E4 batch start: 20 job(s), -j 12, only=all, exe=/work/wuyuxuan/final/final_ws/install/explore_eval/lib/explore_eval/e4_batch =====
+----- sweep: e4_vmax1_seed2 (exit 0, wall 143.9 s) -----
+[e4_vmax1_seed2] seed=2 density=0.14 lambda=0.5 v_max=1 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=143.9 s
+  coverage=0.9519 t_cov_threshold=50.0000 end_time=50.0000 s distance=38.0426 m collisions=0 min_clearance=0.5368 m max_speed=0.9720 m/s
+  replans=101 switches=17 blacklist=0 stuck_events=0 plan_fail_events=0 traj_plans=100 minco_opt_fail=4 nonconv_acc=4 check_fail=3 replay_bad=0 max_abs_u=4.6680 valid=yes
+----- sweep: e4_vmax1_seed1 (exit 0, wall 173.1 s) -----
+[e4_vmax1_seed1] seed=1 density=0.12 lambda=0.5 v_max=1 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=173.1 s
+  coverage=0.9580 t_cov_threshold=59.5000 end_time=59.5000 s distance=41.4054 m collisions=0 min_clearance=0.5526 m max_speed=0.9717 m/s
+  replans=120 switches=13 blacklist=2 stuck_events=1 plan_fail_events=1 traj_plans=119 minco_opt_fail=7 nonconv_acc=7 check_fail=4 replay_bad=0 max_abs_u=4.6768 valid=yes
+----- sweep: e4_vmax1_seed5 (exit 0, wall 193.0 s) -----
+[e4_vmax1_seed5] seed=5 density=0.12 lambda=0.5 v_max=1 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=193.0 s
+  coverage=0.9507 t_cov_threshold=68.5000 end_time=68.5000 s distance=45.3305 m collisions=0 min_clearance=0.5264 m max_speed=0.9711 m/s
+  replans=138 switches=16 blacklist=0 stuck_events=0 plan_fail_events=0 traj_plans=137 minco_opt_fail=6 nonconv_acc=6 check_fail=0 replay_bad=0 max_abs_u=3.9906 valid=yes
+----- lambda0: e4_lambda0_seed2 (exit 0, wall 228.3 s) -----
+[e4_lambda0_seed2] seed=2 density=0.14 lambda=0 v_max=2 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=228.3 s
+  coverage=0.9632 t_cov_threshold=83.0000 end_time=83.0000 s distance=48.6471 m collisions=0 min_clearance=0.5146 m max_speed=1.9211 m/s
+  replans=167 switches=27 blacklist=6 stuck_events=0 plan_fail_events=6 traj_plans=107 minco_opt_fail=10 nonconv_acc=9 check_fail=24 replay_bad=0 max_abs_u=5.0000 valid=yes
+----- sweep: e4_vmax1_seed4 (exit 0, wall 232.9 s) -----
+[e4_vmax1_seed4] seed=4 density=0.18 lambda=0.5 v_max=1 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=232.9 s
+  coverage=0.9521 t_cov_threshold=57.0000 end_time=57.0000 s distance=37.5132 m collisions=0 min_clearance=0.5707 m max_speed=0.9724 m/s
+  replans=115 switches=17 blacklist=1 stuck_events=1 plan_fail_events=0 traj_plans=114 minco_opt_fail=21 nonconv_acc=17 check_fail=5 replay_bad=0 max_abs_u=4.7156 valid=yes
+----- lambda0: e4_lambda0_seed4 (exit 0, wall 274.4 s) -----
+[e4_lambda0_seed4] seed=4 density=0.18 lambda=0 v_max=2 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=274.4 s
+  coverage=0.9519 t_cov_threshold=69.0000 end_time=69.0000 s distance=48.6607 m collisions=0 min_clearance=0.5438 m max_speed=1.9197 m/s
+  replans=139 switches=25 blacklist=1 stuck_events=1 plan_fail_events=0 traj_plans=138 minco_opt_fail=23 nonconv_acc=23 check_fail=0 replay_bad=0 max_abs_u=3.8481 valid=yes
+----- lambda0: e4_lambda0_seed5 (exit 0, wall 279.0 s) -----
+[e4_lambda0_seed5] seed=5 density=0.12 lambda=0 v_max=2 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=279.0 s
+  coverage=0.9518 t_cov_threshold=69.5000 end_time=69.5000 s distance=44.3090 m collisions=0 min_clearance=0.5315 m max_speed=1.6365 m/s
+  replans=140 switches=25 blacklist=1 stuck_events=1 plan_fail_events=0 traj_plans=139 minco_opt_fail=24 nonconv_acc=24 check_fail=0 replay_bad=0 max_abs_u=5.0000 valid=yes
+----- lambda0: e4_lambda0_seed3 (exit 0, wall 282.6 s) -----
+[e4_lambda0_seed3] seed=3 density=0.16 lambda=0 v_max=2 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=282.6 s
+  coverage=0.9517 t_cov_threshold=74.0000 end_time=74.0000 s distance=58.3219 m collisions=0 min_clearance=0.5186 m max_speed=1.9255 m/s
+  replans=149 switches=27 blacklist=2 stuck_events=0 plan_fail_events=2 traj_plans=148 minco_opt_fail=16 nonconv_acc=16 check_fail=12 replay_bad=0 max_abs_u=3.6041 valid=yes
+----- sweep: e4_vmax3_seed1 (exit 0, wall 138.8 s) -----
+[e4_vmax3_seed1] seed=1 density=0.12 lambda=0.5 v_max=3 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=138.8 s
+  coverage=0.9543 t_cov_threshold=44.5000 end_time=44.5000 s distance=43.9572 m collisions=0 min_clearance=0.4963 m max_speed=1.7110 m/s
+  replans=90 switches=10 blacklist=0 stuck_events=0 plan_fail_events=0 traj_plans=89 minco_opt_fail=5 nonconv_acc=5 check_fail=0 replay_bad=0 max_abs_u=5.0000 valid=yes
+----- lambda0: e4_lambda0_seed6 (exit 0, wall 284.2 s) -----
+[e4_lambda0_seed6] seed=6 density=0.14 lambda=0 v_max=2 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=284.2 s
+  coverage=0.9519 t_cov_threshold=68.5000 end_time=68.5000 s distance=46.7199 m collisions=0 min_clearance=0.5515 m max_speed=1.9014 m/s
+  replans=138 switches=29 blacklist=7 stuck_events=1 plan_fail_events=6 traj_plans=135 minco_opt_fail=23 nonconv_acc=23 check_fail=24 replay_bad=0 max_abs_u=5.0000 valid=yes
+----- sweep: e4_vmax3_seed2 (exit 0, wall 125.9 s) -----
+[e4_vmax3_seed2] seed=2 density=0.14 lambda=0.5 v_max=3 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=125.9 s
+  coverage=0.9510 t_cov_threshold=37.0000 end_time=37.0000 s distance=38.7854 m collisions=0 min_clearance=0.5540 m max_speed=2.1382 m/s
+  replans=75 switches=18 blacklist=0 stuck_events=0 plan_fail_events=0 traj_plans=74 minco_opt_fail=6 nonconv_acc=6 check_fail=0 replay_bad=0 max_abs_u=5.0000 valid=yes
+----- sweep: e4_vmax1_seed6 (exit 0, wall 322.7 s) -----
+[e4_vmax1_seed6] seed=6 density=0.14 lambda=0.5 v_max=1 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=322.7 s
+  coverage=0.9528 t_cov_threshold=77.5000 end_time=77.5000 s distance=43.3834 m collisions=0 min_clearance=0.5317 m max_speed=0.9702 m/s
+  replans=156 switches=17 blacklist=2 stuck_events=1 plan_fail_events=1 traj_plans=155 minco_opt_fail=32 nonconv_acc=27 check_fail=10 replay_bad=0 max_abs_u=3.5366 valid=yes
+----- lambda0: e4_lambda0_seed1 (exit 0, wall 366.8 s) -----
+[e4_lambda0_seed1] seed=1 density=0.12 lambda=0 v_max=2 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=366.8 s
+  coverage=0.9557 t_cov_threshold=85.0000 end_time=85.0000 s distance=49.8959 m collisions=0 min_clearance=0.5535 m max_speed=1.7269 m/s
+  replans=171 switches=21 blacklist=2 stuck_events=2 plan_fail_events=0 traj_plans=170 minco_opt_fail=36 nonconv_acc=36 check_fail=0 replay_bad=0 max_abs_u=5.0000 valid=yes
+----- sweep: e4_vmax3_seed5 (exit 0, wall 139.0 s) -----
+[e4_vmax3_seed5] seed=5 density=0.12 lambda=0.5 v_max=3 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=139.0 s
+  coverage=0.9595 t_cov_threshold=48.0000 end_time=48.0000 s distance=42.6817 m collisions=0 min_clearance=0.5165 m max_speed=1.6156 m/s
+  replans=97 switches=15 blacklist=0 stuck_events=0 plan_fail_events=0 traj_plans=96 minco_opt_fail=2 nonconv_acc=2 check_fail=0 replay_bad=0 max_abs_u=2.7352 valid=yes
+----- sweep: e4_vmax3_seed6 (exit 0, wall 106.8 s) -----
+[e4_vmax3_seed6] seed=6 density=0.14 lambda=0.5 v_max=3 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=106.8 s
+  coverage=0.9510 t_cov_threshold=36.0000 end_time=36.0000 s distance=31.3585 m collisions=0 min_clearance=0.5217 m max_speed=1.5997 m/s
+  replans=73 switches=13 blacklist=0 stuck_events=0 plan_fail_events=0 traj_plans=72 minco_opt_fail=3 nonconv_acc=3 check_fail=0 replay_bad=0 max_abs_u=5.0000 valid=yes
+----- sweep: e4_vmax3_seed4 (exit 0, wall 162.3 s) -----
+[e4_vmax3_seed4] seed=4 density=0.18 lambda=0.5 v_max=3 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=162.3 s
+  coverage=0.9512 t_cov_threshold=53.0000 end_time=53.0000 s distance=43.7817 m collisions=0 min_clearance=0.5591 m max_speed=1.7002 m/s
+  replans=107 switches=21 blacklist=1 stuck_events=1 plan_fail_events=0 traj_plans=106 minco_opt_fail=6 nonconv_acc=6 check_fail=0 replay_bad=0 max_abs_u=1.7156 valid=yes
+----- sweep: e4_vmax3_seed3 (exit 0, wall 238.0 s) -----
+[e4_vmax3_seed3] seed=3 density=0.16 lambda=0.5 v_max=3 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=238.0 s
+  coverage=0.9597 t_cov_threshold=70.5000 end_time=70.5000 s distance=46.9109 m collisions=0 min_clearance=0.5284 m max_speed=1.5772 m/s
+  replans=142 switches=13 blacklist=1 stuck_events=1 plan_fail_events=0 traj_plans=141 minco_opt_fail=17 nonconv_acc=17 check_fail=0 replay_bad=0 max_abs_u=5.0000 valid=yes
+----- sweep: e4_vmax1_seed3 (exit 0, wall 437.2 s) -----
+[e4_vmax1_seed3] seed=3 density=0.16 lambda=0.5 v_max=1 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=437.2 s
+  coverage=0.9527 t_cov_threshold=131.0000 end_time=131.0000 s distance=75.2485 m collisions=0 min_clearance=0.5221 m max_speed=0.9701 m/s
+  replans=263 switches=24 blacklist=7 stuck_events=0 plan_fail_events=7 traj_plans=223 minco_opt_fail=25 nonconv_acc=15 check_fail=28 replay_bad=0 max_abs_u=4.5656 valid=yes
+----- repeat: e4_repeat_seed1 (exit 0, wall 170.8 s) -----
+[e4_repeat_seed1] seed=1 density=0.12 lambda=0.5 v_max=2 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=170.8 s
+  coverage=0.9557 t_cov_threshold=49.5000 end_time=49.5000 s distance=44.1747 m collisions=0 min_clearance=0.4946 m max_speed=1.7560 m/s
+  replans=100 switches=13 blacklist=1 stuck_events=0 plan_fail_events=1 traj_plans=99 minco_opt_fail=6 nonconv_acc=2 check_fail=4 replay_bad=0 max_abs_u=5.0000 valid=yes
+----- repeat: e4_repeat_lambda0_seed1 (exit 0, wall 353.8 s) -----
+[e4_repeat_lambda0_seed1] seed=1 density=0.12 lambda=0 v_max=2 r_sense=4 num_rays=360 attempt=0 outcome=coverage_threshold success=yes wall=353.8 s
+  coverage=0.9557 t_cov_threshold=85.0000 end_time=85.0000 s distance=49.8959 m collisions=0 min_clearance=0.5535 m max_speed=1.7269 m/s
+  replans=171 switches=21 blacklist=2 stuck_events=2 plan_fail_events=0 traj_plans=170 minco_opt_fail=36 nonconv_acc=36 check_fail=0 replay_bad=0 max_abs_u=5.0000 valid=yes
+===== E4 batch done: 20 job(s), failed=0, wall=636.3 s =====

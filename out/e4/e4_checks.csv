@@ -1,0 +1,7 @@
+check,pass,detail
+e4_runs_complete,1,expected=32 loaded=32 missing_runs=[] missing_files=[]
+e3_main_config_identity,1,ref_key_params_ok=True; e3_seed1..6_vs_ref_diffs=[]
+e4_configs_as_designed,1,runs_with_unexpected_config=[]
+run_integrity_valid,1,invalid=[]; missing=[]
+repeat_identical_e4_repeat_seed1,1,metrics_mismatch=0; log_rows=991 vs 991; log_mismatch_cells=0; max_abs_diff=0
+repeat_identical_e4_repeat_lambda0_seed1,1,metrics_mismatch=0; log_rows=1701 vs 1701; log_mismatch_cells=0; max_abs_diff=0

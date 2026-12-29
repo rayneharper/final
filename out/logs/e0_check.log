@@ -1,0 +1,27 @@
+===== E0: hidden truth + sensor + tri-state map =====
+sensor: range=4 m, rays=360, dtheta=0.0174533 rad (limit 0.025)
+[map] seed=1 density=0.12 attempt=0 rects=16 actual_density=0.124 truth_obstacles=620
+  scans=11 known_free=1594 known_occ=60 conflicts=0 plan_bad=0 free_but_inflated_blocked=170
+[map] seed=2 density=0.14 attempt=0 rects=20 actual_density=0.1096 truth_obstacles=548
+  scans=11 known_free=1275 known_occ=73 conflicts=0 plan_bad=0 free_but_inflated_blocked=194
+[map] seed=3 density=0.16 attempt=0 rects=20 actual_density=0.1172 truth_obstacles=586
+  scans=11 known_free=1030 known_occ=39 conflicts=0 plan_bad=0 free_but_inflated_blocked=110
+[map] seed=4 density=0.18 attempt=0 rects=20 actual_density=0.131 truth_obstacles=655
+  scans=11 known_free=1377 known_occ=50 conflicts=0 plan_bad=0 free_but_inflated_blocked=145
+[map] seed=5 density=0.12 attempt=0 rects=19 actual_density=0.1154 truth_obstacles=577
+  scans=11 known_free=1368 known_occ=73 conflicts=0 plan_bad=0 free_but_inflated_blocked=200
+[map] seed=6 density=0.14 attempt=0 rects=19 actual_density=0.1098 truth_obstacles=549
+  scans=11 known_free=1486 known_occ=80 conflicts=0 plan_bad=0 free_but_inflated_blocked=239
+[G3-A solid wall] positions=6 behind_wall_known=0 (exp 0)
+[G3-B gap wall] sensor=(row 12,col 4) behind_known=34 deep_shadow_known=0 (exp 0)
+[G3-C corner block] sensor=(row 6,col 2) behind_block_known=0 (exp 0)
+[G3-D ray oracle] origins=24 rays=2400 dda_missed_obstacle=0 dda_earlier_dense_sliver_or_tie=1 range_boundary_tolerated=0 (exp 0 missed)
+
+----- E0 results -----
+G1 known-free on truth obstacles : bad=0 over 66 scans / 66 positions / 6 seeds (8130 known-free cells) => PASS
+G2 known-occupied subset of truth : occupied_not_truth=0 conflicts=0 known_occ=375 => PASS
+G3 no wall penetration          : consistency_bad=0 conflicts=0 shadow_known=0 gap_behind_known=34 dda_missed_obstacle=0 dda_earlier=1 (of 2400 rays) => PASS
+G4 range bound                  : known=46116 beyond_range_known=0 far_cells=272093 far_unknown=272093 => PASS
+extra plan semantics            : passable_not_free=0 => PASS
+
+E0 summary: 4/4 gates PASS

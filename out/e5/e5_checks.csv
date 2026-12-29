@@ -1,0 +1,28 @@
+check,pass,detail
+fig:e5_snapshot_seed1_t4.0.svg,1,bytes=45858; vector-only; primitives=621
+fig:e5_snapshot_seed1_t12.0.svg,1,bytes=61176; vector-only; primitives=812
+fig:e5_snapshot_seed1_t24.0.svg,1,bytes=77017; vector-only; primitives=976
+fig:e5_snapshot_seed1_t40.0.svg,1,bytes=80399; vector-only; primitives=946
+fig:e5_coverage_lambda.svg,1,bytes=136712; vector-only; primitives=127
+fig:e5_coverage_lambda.pdf,1,bytes=39236; no raster image XObjects
+fig:e5_state_seed1.svg,1,bytes=135120; vector-only; primitives=149
+fig:e5_state_seed1.pdf,1,bytes=43073; no raster image XObjects
+fig:e5_coverage_vmax.svg,1,bytes=145045; vector-only; primitives=142
+fig:e5_coverage_vmax.pdf,1,bytes=41423; no raster image XObjects
+table:main.csv,1,bytes=685
+table:main.md,1,bytes=1331
+table:main.tex,1,bytes=1170
+table:compare_lambda.csv,1,bytes=1192
+table:compare_lambda.md,1,bytes=2003
+table:compare_lambda.tex,1,bytes=1934
+table:sweep_vmax.csv,1,bytes=1833
+table:sweep_vmax.md,1,bytes=2992
+table:sweep_vmax.tex,1,bytes=2846
+table:repeat_consistency.csv,1,bytes=412
+table:repeat_consistency.md,1,bytes=755
+table:repeat_consistency.tex,1,bytes=747
+table:nofrontier_supplementary.csv,1,bytes=597
+table:nofrontier_supplementary.md,1,bytes=1075
+table:nofrontier_supplementary.tex,1,bytes=1096
+summary:summary.csv,1,bytes=11180; rows=32
+failure_case_figure,1,not applicable: 0 failed runs in E3/E4 final data (recorded in docs/e5_audit.md)
